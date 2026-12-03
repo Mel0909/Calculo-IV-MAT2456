@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solução Geral — Provas de Cálculo IV</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFF1EC;
+  --surface:#FBFCF9;
+  --fig:#F3F6F2;
+  --ink:#14272F;
+  --ink-soft:#5A6F77;
+  --verdigris:#1C6E63;
+  --copper:#A9521A;
+  --rule:rgba(20,39,47,.14);
+  --rule-strong:rgba(20,39,47,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Spectral",Georgia,serif;
+  font-size:17px;
+  line-height:1.62;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(28,110,99,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(28,110,99,.055) 1px,transparent 1px),
+    linear-gradient(rgba(28,110,99,.11) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(28,110,99,.11) 1px,transparent 1px);
+  background-size:9px 9px,9px 9px,45px 45px,45px 45px;
+  background-position:-1px -1px,-1px -1px,-1px -1px,-1px -1px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* ---------- abertura ---------- */
+header.hero{padding:56px 0 34px}
+.hero-grid{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+.curvas{flex:0 0 268px}
+.curvas svg{width:268px;height:206px;display:block}
+.hero-text{flex:1 1 360px;min-width:280px}
+h1{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(2.7rem,7vw,4.1rem);
+  line-height:.94;
+  letter-spacing:-.035em;
+  margin:0 0 .35em;
+}
+h1 em{font-family:"Spectral",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero-text p{margin:0 0 1.1em;max-width:46ch;color:var(--ink-soft)}
+.tally{
+  font-family:"Archivo",sans-serif;font-size:.82rem;font-weight:500;
+  color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap;
+}
+.tally b{color:var(--ink);font-weight:600}
+
+/* ---------- controles ---------- */
+.controls{
+  position:sticky;top:0;z-index:20;
+  background:rgba(239,241,236,.93);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule-strong);
+  border-bottom:1px solid var(--rule-strong);
+  padding:12px 0;
+}
+.controls-inner{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:500;
+  padding:5px 12px;border:1px solid var(--rule-strong);background:transparent;
+  color:var(--ink-soft);border-radius:2px;cursor:pointer;line-height:1.5;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.spacer{flex:1 1 auto}
+#busca{
+  font-family:"Archivo",sans-serif;font-size:.82rem;padding:5px 10px;width:150px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:2px;
+}
+#embaralhar{
+  font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:600;
+  padding:5px 13px;border:1px solid var(--verdigris);background:transparent;
+  color:var(--verdigris);border-radius:2px;cursor:pointer;
+}
+#embaralhar:hover{background:var(--verdigris);color:var(--surface)}
+
+/* ---------- cartões ---------- */
+main{padding:30px 0 90px}
+.vazio{color:var(--ink-soft);font-style:italic;padding:40px 0}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--tag,var(--verdigris));
+  border-radius:2px;
+  padding:22px 26px 20px;
+  margin:0 0 16px;
+}
+.card.feito{opacity:.56}
+.card-top{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  font-family:"Archivo",sans-serif;font-size:.74rem;font-weight:500;
+  color:var(--ink-soft);margin-bottom:6px;
+}
+.trilha{color:var(--tag);font-weight:600}
+.origem{font-variant-numeric:tabular-nums}
+.card h2{
+  font-family:"Archivo",sans-serif;font-weight:600;font-size:1.08rem;
+  letter-spacing:-.012em;margin:0 0 .6em;line-height:1.3;
+}
+.card .enun p:first-child{margin-top:0}
+.card p{margin:.7em 0}
+.dados{
+  font-size:.95rem;margin:.8em 0;padding:8px 14px 8px 2.1em;
+  background:rgba(28,110,99,.045);border:1px solid var(--rule);border-radius:2px;
+}
+.dados li{margin:.15em 0}
+.pede{font-style:italic}
+.acoes{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn{
+  font-family:"Archivo",sans-serif;font-size:.81rem;font-weight:600;
+  padding:6px 15px;border-radius:2px;cursor:pointer;background:transparent;line-height:1.5;
+}
+.btn-conteudo{border:1px solid var(--verdigris);color:var(--verdigris)}
+.btn-conteudo:hover,.btn-conteudo[aria-expanded="true"]{background:var(--verdigris);color:var(--surface)}
+.btn-resolucao{border:1px solid var(--copper);color:var(--copper)}
+.btn-resolucao:hover,.btn-resolucao[aria-expanded="true"]{background:var(--copper);color:var(--surface)}
+.marca{
+  margin-left:auto;font-family:"Archivo",sans-serif;font-size:.78rem;color:var(--ink-soft);
+  display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;
+}
+.marca input{accent-color:var(--verdigris);width:15px;height:15px;cursor:pointer}
+.painel{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--rule-strong)}
+.painel.aberto{display:block}
+.painel h3{
+  font-family:"Archivo",sans-serif;font-size:.78rem;font-weight:600;
+  margin:0 0 .9em;color:var(--ink-soft);
+}
+.painel h4{
+  font-family:"Archivo",sans-serif;font-size:.9rem;font-weight:600;
+  margin:1.5em 0 .4em;color:var(--ink);
+}
+.painel h4:first-of-type{margin-top:0}
+.painel.conteudo{border-left:2px solid rgba(28,110,99,.3);padding-left:16px;border-top:none}
+.painel.resolucao{border-left:2px solid rgba(169,82,26,.32);padding-left:16px;border-top:none}
+.gab{
+  font-family:"Archivo",sans-serif;font-weight:600;font-size:.92rem;
+  background:rgba(169,82,26,.09);border:1px solid rgba(169,82,26,.26);
+  padding:9px 14px;margin-top:1.3em;border-radius:2px;
+}
+.nota{
+  font-size:.92rem;color:var(--ink-soft);font-style:italic;
+  border-left:2px solid var(--rule-strong);padding-left:12px;margin:1.2em 0;
+}
+ul.lista{padding-left:1.15em;margin:.7em 0}
+ul.lista li{margin:.3em 0}
+figure.circ{
+  margin:1.2em 0;padding:14px 10px;background:var(--fig);
+  border:1px solid var(--rule);text-align:center;overflow-x:auto;
+}
+figure.circ svg{max-width:100%;height:auto;color:var(--ink)}
+figure.circ.larga svg{min-width:560px}
+figure.circ figcaption{
+  font-family:"Archivo",sans-serif;font-size:.74rem;color:var(--ink-soft);margin-top:8px;
+  text-align:left;max-width:68ch;margin-left:auto;margin-right:auto;
+}
+.katex{font-size:1.02em}
+.katex-display{margin:.85em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+footer{border-top:1px solid var(--rule-strong);padding:26px 0 50px;font-size:.88rem;color:var(--ink-soft)}
+footer p{margin:.4em 0;max-width:62ch}
+
+@media (max-width:620px){
+  body{font-size:16px}
+  .card{padding:18px 16px}
+  header.hero{padding:34px 0 24px}
+  .curvas{flex-basis:200px}
+  .curvas svg{width:200px;height:154px}
+  .marca{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .q-mark{opacity:0;animation:pop .5s ease-out .35s forwards}
+  .reta{stroke-dasharray:260;stroke-dashoffset:260;animation:traca .9s ease-out forwards}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+  @keyframes traca{to{stroke-dashoffset:0}}
+}
+
+/* ---------- extras: múltipla escolha ---------- */
+ol.alts,ol.afirm{list-style:none;padding:0;margin:.8em 0}
+ol.alts li,ol.afirm li{position:relative;padding-left:2.6em;margin:.4em 0}
+ol.alts li::before{
+  content:attr(data-l);font-family:"Archivo",sans-serif;font-weight:600;font-size:.74rem;
+  border:1px solid var(--rule-strong);border-radius:2px;width:1.75em;height:1.75em;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-soft);
+  position:absolute;left:0;top:.2em;
+}
+ol.afirm li::before{
+  content:attr(data-l) ")";font-family:"Archivo",sans-serif;font-weight:600;font-size:.82rem;
+  position:absolute;left:0;width:2.6em;padding-right:.7em;text-align:right;color:var(--ink-soft);
+}
+.anul{
+  font-family:"Archivo",sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:#B03A48;border:1px solid rgba(176,58,72,.45);
+  padding:0 6px;border-radius:2px;
+}
+.curvas .seg{stroke:rgba(20,39,47,.42);stroke-width:1.2;stroke-linecap:round}
+.voltar{
+  display:inline-block;margin:0 0 14px;font-family:"Archivo",sans-serif;font-size:.8rem;font-weight:500;
+  color:var(--verdigris);text-decoration:none;border-bottom:1px solid rgba(28,110,99,.35);
+}
+.voltar:hover{color:var(--copper);border-bottom-color:var(--copper)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="curvas" aria-hidden="true">
+<svg viewBox="0 0 268 206" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+<g stroke="rgba(20,39,47,.45)" stroke-width="1"><line x1="30" y1="165.4" x2="256" y2="165.4"/><line x1="104.0" y1="196" x2="104.0" y2="12"/><path d="M256 165.4 l-7 -3.5 v7 z" fill="rgba(20,39,47,.45)" stroke="none"/><path d="M104.0 12 l-3.5 7 h7 z" fill="rgba(20,39,47,.45)" stroke="none"/></g>
+<g><line class="seg" x1="32.9" y1="169.7" x2="44.9" y2="172.7"/><line class="seg" x1="33.2" y1="155.5" x2="44.5" y2="150.4"/><line class="seg" x1="34.3" y1="138.8" x2="43.4" y2="130.4"/><line class="seg" x1="34.8" y1="121.0" x2="42.9" y2="111.6"/><line class="seg" x1="34.8" y1="102.7" x2="42.9" y2="93.3"/><line class="seg" x1="34.3" y1="83.9" x2="43.4" y2="75.5"/><line class="seg" x1="33.3" y1="64.0" x2="44.5" y2="58.7"/><line class="seg" x1="32.8" y1="41.8" x2="44.9" y2="44.4"/><line class="seg" x1="34.8" y1="20.1" x2="43.0" y2="29.4"/><line class="seg" x1="49.9" y1="169.7" x2="61.9" y2="172.7"/><line class="seg" x1="50.2" y1="155.5" x2="61.6" y2="150.4"/><line class="seg" x1="51.3" y1="138.8" x2="60.5" y2="130.4"/><line class="seg" x1="51.8" y1="121.0" x2="60.0" y2="111.6"/><line class="seg" x1="51.9" y1="102.7" x2="59.9" y2="93.3"/><line class="seg" x1="51.4" y1="83.9" x2="60.4" y2="75.5"/><line class="seg" x1="50.3" y1="64.0" x2="61.5" y2="58.7"/><line class="seg" x1="49.8" y1="41.8" x2="62.0" y2="44.4"/><line class="seg" x1="51.8" y1="20.1" x2="60.0" y2="29.4"/><line class="seg" x1="66.9" y1="169.7" x2="78.9" y2="172.7"/><line class="seg" x1="67.3" y1="155.5" x2="78.6" y2="150.4"/><line class="seg" x1="68.4" y1="138.8" x2="77.5" y2="130.4"/><line class="seg" x1="68.9" y1="121.0" x2="77.0" y2="111.6"/><line class="seg" x1="68.9" y1="102.7" x2="77.0" y2="93.3"/><line class="seg" x1="68.4" y1="83.9" x2="77.5" y2="75.5"/><line class="seg" x1="67.3" y1="64.0" x2="78.5" y2="58.7"/><line class="seg" x1="66.9" y1="41.8" x2="79.0" y2="44.4"/><line class="seg" x1="68.8" y1="20.1" x2="77.0" y2="29.4"/><line class="seg" x1="83.9" y1="169.7" x2="96.0" y2="172.7"/><line class="seg" x1="84.3" y1="155.5" x2="95.6" y2="150.4"/><line class="seg" x1="85.4" y1="138.8" x2="94.5" y2="130.4"/><line class="seg" x1="85.9" y1="121.0" x2="94.0" y2="111.6"/><line class="seg" x1="85.9" y1="102.7" x2="94.0" y2="93.3"/><line class="seg" x1="85.4" y1="83.9" x2="94.5" y2="75.5"/><line class="seg" x1="84.3" y1="64.0" x2="95.5" y2="58.7"/><line class="seg" x1="83.9" y1="41.8" x2="96.0" y2="44.4"/><line class="seg" x1="85.9" y1="20.1" x2="94.0" y2="29.4"/><line class="seg" x1="100.9" y1="169.7" x2="113.0" y2="172.7"/><line class="seg" x1="101.3" y1="155.5" x2="112.6" y2="150.4"/><line class="seg" x1="102.4" y1="138.8" x2="111.5" y2="130.4"/><line class="seg" x1="102.9" y1="121.0" x2="111.0" y2="111.6"/><line class="seg" x1="102.9" y1="102.7" x2="111.0" y2="93.3"/><line class="seg" x1="102.4" y1="83.9" x2="111.5" y2="75.5"/><line class="seg" x1="101.4" y1="64.0" x2="112.6" y2="58.7"/><line class="seg" x1="100.9" y1="41.8" x2="113.0" y2="44.4"/><line class="seg" x1="102.9" y1="20.1" x2="111.0" y2="29.4"/><line class="seg" x1="118.0" y1="169.7" x2="130.0" y2="172.7"/><line class="seg" x1="118.3" y1="155.5" x2="129.6" y2="150.4"/><line class="seg" x1="119.4" y1="138.8" x2="128.5" y2="130.4"/><line class="seg" x1="119.9" y1="121.0" x2="128.0" y2="111.6"/><line class="seg" x1="119.9" y1="102.7" x2="128.0" y2="93.3"/><line class="seg" x1="119.4" y1="83.9" x2="128.5" y2="75.5"/><line class="seg" x1="118.4" y1="64.0" x2="129.6" y2="58.7"/><line class="seg" x1="117.9" y1="41.8" x2="130.0" y2="44.4"/><line class="seg" x1="119.9" y1="20.1" x2="128.1" y2="29.4"/><line class="seg" x1="135.0" y1="169.7" x2="147.0" y2="172.7"/><line class="seg" x1="135.3" y1="155.5" x2="146.7" y2="150.4"/><line class="seg" x1="136.4" y1="138.8" x2="145.6" y2="130.4"/><line class="seg" x1="136.9" y1="121.0" x2="145.1" y2="111.6"/><line class="seg" x1="137.0" y1="102.7" x2="145.0" y2="93.3"/><line class="seg" x1="136.5" y1="83.9" x2="145.5" y2="75.5"/><line class="seg" x1="135.4" y1="64.0" x2="146.6" y2="58.7"/><line class="seg" x1="134.9" y1="41.8" x2="147.1" y2="44.4"/><line class="seg" x1="136.9" y1="20.1" x2="145.1" y2="29.4"/><line class="seg" x1="152.0" y1="169.7" x2="164.0" y2="172.7"/><line class="seg" x1="152.4" y1="155.5" x2="163.7" y2="150.4"/><line class="seg" x1="153.5" y1="138.8" x2="162.6" y2="130.4"/><line class="seg" x1="154.0" y1="121.0" x2="162.1" y2="111.6"/><line class="seg" x1="154.0" y1="102.7" x2="162.1" y2="93.3"/><line class="seg" x1="153.5" y1="83.9" x2="162.6" y2="75.5"/><line class="seg" x1="152.4" y1="64.0" x2="163.6" y2="58.7"/><line class="seg" x1="152.0" y1="41.8" x2="164.1" y2="44.4"/><line class="seg" x1="153.9" y1="20.1" x2="162.1" y2="29.4"/><line class="seg" x1="169.0" y1="169.7" x2="181.1" y2="172.7"/><line class="seg" x1="169.4" y1="155.5" x2="180.7" y2="150.4"/><line class="seg" x1="170.5" y1="138.8" x2="179.6" y2="130.4"/><line class="seg" x1="171.0" y1="121.0" x2="179.1" y2="111.6"/><line class="seg" x1="171.0" y1="102.7" x2="179.1" y2="93.3"/><line class="seg" x1="170.5" y1="83.9" x2="179.6" y2="75.5"/><line class="seg" x1="169.4" y1="64.0" x2="180.6" y2="58.7"/><line class="seg" x1="169.0" y1="41.8" x2="181.1" y2="44.4"/><line class="seg" x1="171.0" y1="20.1" x2="179.1" y2="29.4"/><line class="seg" x1="186.0" y1="169.7" x2="198.1" y2="172.7"/><line class="seg" x1="186.4" y1="155.5" x2="197.7" y2="150.4"/><line class="seg" x1="187.5" y1="138.8" x2="196.6" y2="130.4"/><line class="seg" x1="188.0" y1="121.0" x2="196.1" y2="111.6"/><line class="seg" x1="188.0" y1="102.7" x2="196.1" y2="93.3"/><line class="seg" x1="187.5" y1="83.9" x2="196.6" y2="75.5"/><line class="seg" x1="186.5" y1="64.0" x2="197.7" y2="58.7"/><line class="seg" x1="186.0" y1="41.8" x2="198.1" y2="44.4"/><line class="seg" x1="188.0" y1="20.1" x2="196.1" y2="29.4"/><line class="seg" x1="203.1" y1="169.7" x2="215.1" y2="172.7"/><line class="seg" x1="203.4" y1="155.5" x2="214.7" y2="150.4"/><line class="seg" x1="204.5" y1="138.8" x2="213.6" y2="130.4"/><line class="seg" x1="205.0" y1="121.0" x2="213.1" y2="111.6"/><line class="seg" x1="205.0" y1="102.7" x2="213.1" y2="93.3"/><line class="seg" x1="204.5" y1="83.9" x2="213.6" y2="75.5"/><line class="seg" x1="203.5" y1="64.0" x2="214.7" y2="58.7"/><line class="seg" x1="203.0" y1="41.8" x2="215.1" y2="44.4"/><line class="seg" x1="205.0" y1="20.1" x2="213.2" y2="29.4"/><line class="seg" x1="220.1" y1="169.7" x2="232.1" y2="172.7"/><line class="seg" x1="220.4" y1="155.5" x2="231.8" y2="150.4"/><line class="seg" x1="221.5" y1="138.8" x2="230.7" y2="130.4"/><line class="seg" x1="222.0" y1="121.0" x2="230.2" y2="111.6"/><line class="seg" x1="222.1" y1="102.7" x2="230.1" y2="93.3"/><line class="seg" x1="221.6" y1="83.9" x2="230.6" y2="75.5"/><line class="seg" x1="220.5" y1="64.0" x2="231.7" y2="58.7"/><line class="seg" x1="220.0" y1="41.8" x2="232.2" y2="44.4"/><line class="seg" x1="222.0" y1="20.1" x2="230.2" y2="29.4"/><line class="seg" x1="237.1" y1="169.7" x2="249.1" y2="172.7"/><line class="seg" x1="237.5" y1="155.5" x2="248.8" y2="150.4"/><line class="seg" x1="238.6" y1="138.8" x2="247.7" y2="130.4"/><line class="seg" x1="239.1" y1="121.0" x2="247.2" y2="111.6"/><line class="seg" x1="239.1" y1="102.7" x2="247.2" y2="93.3"/><line class="seg" x1="238.6" y1="83.9" x2="247.7" y2="75.5"/><line class="seg" x1="237.5" y1="64.0" x2="248.7" y2="58.7"/><line class="seg" x1="237.1" y1="41.8" x2="249.2" y2="44.4"/><line class="seg" x1="239.0" y1="20.1" x2="247.2" y2="29.4"/></g>
+<line class="reta" x1="30" y1="48.2" x2="250" y2="48.2" stroke="#1C6E63" stroke-width="1.4" stroke-dasharray="4 4"/>
+<polyline points="30.0,159.8 31.5,159.5 33.0,159.1 34.4,158.8 35.9,158.4 37.4,158.0 38.9,157.6 40.4,157.1 41.8,156.6 43.3,156.1 44.8,155.6 46.3,155.1 47.8,154.5 49.2,153.9 50.7,153.2 52.2,152.6 53.7,151.9 55.2,151.1 56.6,150.4 58.1,149.6 59.6,148.7 61.1,147.9 62.6,147.0 64.0,146.0 65.5,145.0 67.0,144.0 68.5,142.9 70.0,141.8 71.4,140.7 72.9,139.5 74.4,138.2 75.9,137.0 77.4,135.7 78.8,134.3 80.3,132.9 81.8,131.5 83.3,130.0 84.8,128.5 86.2,127.0 87.7,125.4 89.2,123.8 90.7,122.2 92.2,120.6 93.6,118.9 95.1,117.2 96.6,115.5 98.1,113.8 99.6,112.0 101.0,110.3 102.5,108.5 104.0,106.8 105.5,105.0 107.0,103.3 108.4,101.5 109.9,99.8 111.4,98.1 112.9,96.4 114.4,94.7 115.8,93.0 117.3,91.3 118.8,89.7 120.3,88.1 121.8,86.6 123.2,85.0 124.7,83.5 126.2,82.1 127.7,80.6 129.2,79.3 130.6,77.9 132.1,76.6 133.6,75.3 135.1,74.1 136.6,72.9 138.0,71.8 139.5,70.7 141.0,69.6 142.5,68.6 144.0,67.6 145.4,66.6 146.9,65.7 148.4,64.8 149.9,64.0 151.4,63.2 152.8,62.4 154.3,61.7 155.8,61.0 157.3,60.3 158.8,59.7 160.2,59.1 161.7,58.5 163.2,58.0 164.7,57.4 166.2,56.9 167.6,56.5 169.1,56.0 170.6,55.6 172.1,55.2 173.6,54.8 175.0,54.4 176.5,54.1 178.0,53.8 179.5,53.5 181.0,53.2 182.4,52.9 183.9,52.6 185.4,52.4 186.9,52.1 188.4,51.9 189.8,51.7 191.3,51.5 192.8,51.3 194.3,51.2 195.8,51.0 197.2,50.8 198.7,50.7 200.2,50.5 201.7,50.4 203.2,50.3 204.6,50.2 206.1,50.1 207.6,49.9 209.1,49.8 210.6,49.8 212.0,49.7 213.5,49.6 215.0,49.5 216.5,49.4 218.0,49.4 219.4,49.3 220.9,49.2 222.4,49.2 223.9,49.1 225.4,49.1 226.8,49.0 228.3,49.0 229.8,48.9 231.3,48.9 232.8,48.8 234.2,48.8 235.7,48.8 237.2,48.7 238.7,48.7 240.2,48.7 241.6,48.7 243.1,48.6 244.6,48.6 246.1,48.6 247.6,48.6 249.0,48.5 250.5,48.5 252.0,48.5" stroke="#A9521A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="q-mark" style="transform-box:fill-box;transform-origin:center"><circle cx="104.0" cy="106.8" r="5.5" stroke="#A9521A" stroke-width="2.2" fill="#FBFCF9"/></g>
+<g font-family="Archivo,sans-serif" font-size="11" fill="rgba(20,39,47,.6)" stroke="none"><text x="248" y="179.4">x</text><text x="110.0" y="22">y</text><text x="210" y="42.2" fill="#1C6E63" font-weight="600">y = 2</text><text x="114.0" y="123.8" fill="#A9521A" font-weight="600">y(0) = 1</text></g>
+</svg>
+    </div>
+    <div class="hero-text">
+      <a class="voltar" href="index.html">← Guia de estudos MAT2456</a>
+      <h1>Solução <em>geral</em></h1>
+      <p>As três provas de Cálculo IV (MAT2456) que você tem — 2023, 2024 e 2025 — desmontadas questão por questão. Cada uma abre a teoria que ela cobra e a resolução passo a passo, com a alternativa certa no fim.</p>
+      <div class="tally">
+        <span><b id="n-total">0</b> questões</span>
+        <span><b id="n-feitos">0</b> resolvidas</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Filtros">
+  <div class="wrap controls-inner">
+    <div class="chips" id="f-trilha" role="group" aria-label="Filtrar por assunto">
+      <button class="chip" data-v="todas" aria-pressed="true">Tudo</button>
+      <button class="chip" data-v="sep" aria-pressed="false">1ª ordem</button>
+      <button class="chip" data-v="exata" aria-pressed="false">Exatas · fator integrante</button>
+      <button class="chip" data-v="subst" aria-pressed="false">Homogênea · Bernoulli</button>
+      <button class="chip" data-v="const" aria-pressed="false">Coef. constantes</button>
+      <button class="chip" data-v="naohom" aria-pressed="false">Não homogêneas</button>
+      <button class="chip" data-v="euler" aria-pressed="false">Euler · redução de ordem</button>
+      <button class="chip" data-v="qual" aria-pressed="false">Teoria · qualitativo</button>
+    </div>
+    <div class="chips" id="f-tipo" role="group" aria-label="Filtrar por prova">
+      <button class="chip" data-v="todos" aria-pressed="true">Todas as provas</button>
+      <button class="chip" data-v="p2023" aria-pressed="false">2023</button>
+      <button class="chip" data-v="p2024" aria-pressed="false">2024</button>
+      <button class="chip" data-v="p2025" aria-pressed="false">2025</button>
+    </div>
+    <span class="spacer"></span>
+    <input id="busca" type="search" placeholder="Buscar assunto" aria-label="Buscar por assunto">
+    <button id="embaralhar">Embaralhar</button>
+  </div>
+</nav>
+
+<main class="wrap" id="lista" aria-live="polite"></main>
+
+<footer>
+  <div class="wrap">
+    <p>Enunciados das provas de MAT2456 de 2023 (Prova 3, 12/12/2023), 2024 e 2025, todas de múltipla escolha com 12 questões. As resoluções foram reescritas do início, sem pular passos, e conferidas contra o gabarito e as marcações das provas. As quatro questões anuladas em 2025 (Q2, Q7, Q10, Q11) estão resolvidas com o motivo da anulação; onde a alternativa esperada tem alguma imprecisão, isso está indicado no próprio item.</p>
+  </div>
+</footer>
+
+<template id="dados">
+<article data-id="p23q1" data-trilha="naohom" data-tipo="p2023" data-origem="2023 (P3) – Q1" data-titulo="Coeficientes a determinar com ressonância dupla" data-tags="coeficientes a determinar ressonância raiz dupla solução particular e^{2x} x^2">
+<section data-part="enunciado">
+<p>Considere a equação diferencial</p>
+$$y''-4y'+4y=e^{2x}.$$
+<p>Essa equação possui uma solução particular \(y_P(x)\) da forma:</p>
+<ol class="alts">
+<li data-l="A">\(y_P(x)=Ax^2e^{2x}\), com \(A\in\mathbb R\) e \(A\neq0\).</li>
+<li data-l="B">\(y_P(x)=Ax^3e^{2x}\), com \(A\in\mathbb R\) e \(A\neq0\).</li>
+<li data-l="C">\(y_P(x)=Ae^{2x}\), com \(A\in\mathbb R\) e \(A\neq0\).</li>
+<li data-l="D">\(y_P(x)=(Ax^3+Bx^2+Cx)e^{2x}\), com \(A,B,C\in\mathbb R\) e \(A\neq0\).</li>
+<li data-l="E">\(y_P(x)=Axe^{2x}\), com \(A\in\mathbb R\) e \(A\neq0\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Coeficientes a determinar</h4>
+<p>Para \(p(D)\,y=P_m(x)\,e^{\alpha x}\) (com \(P_m\) polinômio de grau \(m\)), o chute é</p>
+$$y_P=x^{s}\,Q_m(x)\,e^{\alpha x},$$
+<p>onde \(Q_m\) é um polinômio genérico de grau \(m\) e \(s\) é a <strong>multiplicidade de \(\alpha\) como raiz do polinômio característico</strong> (\(s=0\) se não for raiz).</p>
+<h4>Por que multiplicar por \(x^s\)</h4>
+<p>Se \(\alpha\) é raiz, \(e^{\alpha x}\) (e, se for dupla, também \(xe^{\alpha x}\)) já é solução da homogênea: aplicar \(p(D)\) a ela dá zero e não há como gerar o lado direito. O fator \(x^s\) empurra o chute para fora do núcleo de \(p(D)\).</p>
+<h4>Atalho útil</h4>
+<p>Se \(\alpha\) é raiz dupla de \(p\), então \(p(D)\big[x^2e^{\alpha x}\big]=p''(\alpha)\,e^{\alpha x}\). Para \(p(\lambda)=(\lambda-2)^2\), \(p''=2\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Raízes da homogênea</h4>
+$$\lambda^2-4\lambda+4=(\lambda-2)^2=0\quad\Longrightarrow\quad\lambda=2\ \text{(dupla)}$$
+<p>Base da homogênea: \(\{e^{2x},\,xe^{2x}\}\).</p>
+<h4>2. Escolha do chute</h4>
+<p>O forçamento é \(e^{2x}\): polinômio de grau 0 e \(\alpha=2\), raiz de multiplicidade \(s=2\). Logo \(y_P=Ax^2e^{2x}\).</p>
+<h4>3. Conferindo e achando \(A\)</h4>
+<p>\(y=Ax^2e^{2x}\), \(y'=A(2x+2x^2)e^{2x}\), \(y''=A(2+8x+4x^2)e^{2x}\). Substituindo:</p>
+$$y''-4y'+4y=Ae^{2x}\big[(2+8x+4x^2)-(8x+8x^2)+4x^2\big]=2Ae^{2x}$$
+<p>Igualando a \(e^{2x}\): \(A=\tfrac12\neq0\). A forma da alternativa A funciona.</p>
+<h4>4. Por que as outras falham</h4>
+<ul class="lista">
+<li>C e E: \(e^{2x}\) e \(xe^{2x}\) são soluções da homogênea, dão \(0\).</li>
+<li>B e D: \(p(D)[x^3e^{2x}]=6x\,e^{2x}\); o termo \(6Ax\,e^{2x}\) com \(A\neq0\) nunca é cancelado, então não dá só \(e^{2x}\).</li>
+</ul>
+<p class="gab">Resposta: A — \(y_P=\tfrac12x^2e^{2x}\)</p>
+</section>
+</article>
+
+<article data-id="p23q2" data-trilha="euler" data-tipo="p2023" data-origem="2023 (P3) – Q2" data-titulo="x²y″ + xy′ = 1: baixar a ordem com z = y′" data-tags="redução de ordem z=y' fator integrante equação linear primeira ordem afirmações">
+<section data-part="enunciado">
+<p>Seja a equação \(x^2y''+xy'=1\) para \(x&gt;0\). Considere as seguintes afirmações:</p>
+<ol class="afirm">
+<li data-l="I">Toda função constante é solução da equação.</li>
+<li data-l="II">Fazendo \(z=y'\) a equação se converte em \(x^2z'+xz=1\) com um fator integrante da forma \(\mu(x)=\tfrac1x\).</li>
+<li data-l="III">Pode-se concluir que \(y'=\dfrac{C+\ln x}{x}\) para \(C\) constante.</li>
+</ol>
+<p>Podemos afirmar que:</p>
+<ol class="alts">
+<li data-l="A">Nenhuma das afirmações são verdadeiras.</li>
+<li data-l="B">Apenas a afirmação II é verdadeira.</li>
+<li data-l="C">Apenas a afirmação III é verdadeira.</li>
+<li data-l="D">Apenas as afirmações I e II são verdadeiras.</li>
+<li data-l="E">Apenas as afirmações II e III são verdadeiras.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação sem \(y\): redução de ordem</h4>
+<p>Quando \(y\) não aparece explicitamente (só \(y'\), \(y''\)), troque \(z=y'\). A equação vira de <em>primeira</em> ordem em \(z\); resolvida, integra-se \(z\) para obter \(y\).</p>
+<h4>Fator integrante</h4>
+<p>\(\mu(x)\) é fator integrante de \(M\,dx+N\,dz=0\) se \(\mu M\,dx+\mu N\,dz=0\) é exata, i.e. \(\partial_z(\mu M)=\partial_x(\mu N)\). Equivalente: \(\mu\) transforma o lado esquerdo numa derivada exata, \(\mu(x^2z'+xz)=\big(\text{algo}\big)'\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>Se \(y=c\), então \(y'=y''=0\) e o lado esquerdo vale \(0\neq1\). <strong>Falsa.</strong></p>
+<h4>2. Afirmação II</h4>
+<p>Com \(z=y'\): \(x^2z'+xz=1\). Multiplicando por \(\mu=1/x\):</p>
+$$xz'+z=\frac1x\quad\Longleftrightarrow\quad(xz)'=\frac1x$$
+<p>O lado esquerdo virou uma derivada exata — \(1/x\) é fator integrante. Pela forma diferencial: \((xz-1)\,dx+x^2\,dz=0\) vezes \(1/x\) dá \(M=z-\tfrac1x\), \(N=x\), com \(M_z=1=N_x\). <strong>Verdadeira.</strong></p>
+<h4>3. Afirmação III</h4>
+<p>Integrando \((xz)'=1/x\): \(xz=\ln x+C\), então</p>
+$$y'=z=\frac{C+\ln x}{x}.$$
+<p><strong>Verdadeira.</strong> (E daí \(y=\tfrac12(\ln x)^2+C\ln x+D\).)</p>
+<p class="gab">Resposta: E — apenas II e III</p>
+</section>
+</article>
+
+<article data-id="p23q3" data-trilha="naohom" data-tipo="p2023" data-origem="2023 (P3) – Q3" data-titulo="PVI de 2ª ordem: mínimo, máximo ou inflexão em x = 0?" data-tags="pvi derivadas na origem y'' y''' ponto crítico mínimo local inflexão ressonância simples">
+<section data-part="enunciado">
+<p>Considere o seguinte problema de valor inicial:</p>
+$$y''-4y'+3y=2e^{3x},\quad y(0)=0,\ y'(0)=0,$$
+<p>e seja \(y(x)\), \(x\in\mathbb R\), a solução do problema. Considere as afirmações:</p>
+<ol class="afirm">
+<li data-l="I">\(y(x)\) tem um ponto de mínimo local em \(x=0\).</li>
+<li data-l="II">\(y'''(0)=14\).</li>
+<li data-l="III">\(y(x)\) tem um ponto de máximo local em \(x=0\).</li>
+<li data-l="IV">\(y(x)\) tem um ponto de inflexão em \(x=0\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas as afirmações I e II são verdadeiras.</li>
+<li data-l="B">Apenas as afirmações II e III são verdadeiras.</li>
+<li data-l="C">Apenas as afirmações III e IV são verdadeiras.</li>
+<li data-l="D">Todas as afirmações são falsas.</li>
+<li data-l="E">Apenas a afirmação I é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Não precisa resolver o PVI</h4>
+<p>A própria equação dá as derivadas na origem: isole \(y''=4y'-3y+2e^{3x}\) e avalie em \(x=0\). Derivando a equação mais uma vez, sai \(y'''\).</p>
+<h4>Teste da segunda derivada</h4>
+<p>Se \(y'(0)=0\) e \(y''(0)&gt;0\): mínimo local. Se \(y''(0)&lt;0\): máximo local. Inflexão exige que \(y''\) troque de sinal, o que pede \(y''(0)=0\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. \(y''(0)\) pela equação</h4>
+$$y''(0)=4y'(0)-3y(0)+2e^{0}=0-0+2=2$$
+<h4>2. Classificando \(x=0\)</h4>
+<p>\(y'(0)=0\) e \(y''(0)=2&gt;0\): <strong>mínimo local</strong>. I verdadeira; III falsa; IV falsa (como \(y''(0)\neq0\), não há inflexão).</p>
+<h4>3. \(y'''(0)\)</h4>
+<p>Derivando a equação: \(y'''=4y''-3y'+6e^{3x}\). Em \(x=0\):</p>
+$$y'''(0)=4\cdot2-3\cdot0+6=14$$
+<p>II verdadeira.</p>
+<h4>4. Conferência com a solução explícita</h4>
+<p>\(\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)\); como \(3\) é raiz simples, \(y_P=Axe^{3x}\), e \(p'(3)=2\) dá \(2A=2\Rightarrow A=1\). Com as condições iniciais:</p>
+$$y=\tfrac12e^{x}-\tfrac12e^{3x}+xe^{3x}$$
+<p>\(y''(0)=\tfrac12-\tfrac92+6=2\) e \(y'''(0)=\tfrac12-\tfrac{27}2+27=14\). ✓</p>
+<p class="gab">Resposta: A — apenas I e II</p>
+</section>
+</article>
+
+<article data-id="p23q4" data-trilha="qual" data-tipo="p2023" data-origem="2023 (P3) – Q4" data-titulo="xy′ = 2y: existência e unicidade quando a = 0" data-tags="existência unicidade teorema picard ponto singular x=0 pvi sem solução infinitas soluções separável">
+<section data-part="enunciado">
+<p>Considere o problema de valor inicial com \(y=y(x)\):</p>
+$$xy'=2y,\quad y(a)=b.$$
+<ol class="afirm">
+<li data-l="I">Para \(a=1\) e \(b=1\), a única solução para \(x&gt;0\) é \(y(x)=x^2\).</li>
+<li data-l="II">Para \(a=0\) e \(b=1\), não existem soluções para o problema.</li>
+<li data-l="III">Para \(a=0\) e \(b=0\), existem soluções para o problema de valor inicial dado mas não temos unicidade.</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas as afirmações I e II são verdadeiras.</li>
+<li data-l="B">Apenas a afirmação III é verdadeira.</li>
+<li data-l="C">Apenas as afirmações I e III são verdadeiras.</li>
+<li data-l="D">Todas as afirmações são verdadeiras.</li>
+<li data-l="E">Apenas a afirmação II é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Teorema de existência e unicidade</h4>
+<p>Para \(y'=f(x,y)\), \(y(a)=b\): se \(f\) e \(\partial f/\partial y\) são contínuas num retângulo em volta de \((a,b)\), existe uma única solução num intervalo em torno de \(a\).</p>
+<h4>Cuidado com o coeficiente de \(y'\)</h4>
+<p>Em \(xy'=2y\), a forma normal é \(y'=2y/x\), que <strong>não está definida em \(x=0\)</strong>. Ali o teorema não se aplica, e tudo pode acontecer: nenhuma solução ou infinitas.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Todas as soluções</h4>
+<p>Separando (para \(y\neq0\), \(x\neq0\)): \(\dfrac{dy}{y}=\dfrac{2\,dx}{x}\Rightarrow\ln|y|=2\ln|x|+c\Rightarrow y=Cx^2\). Também \(y\equiv0\) (caso \(C=0\)). Além disso, como \(x=0\) separa o domínio, dá para colar \(y=C_1x^2\) (para \(x&lt;0\)) com \(y=C_2x^2\) (para \(x&gt;0\)): a colagem é \(C^1\) e satisfaz a equação em \(x=0\).</p>
+<h4>2. Afirmação I</h4>
+<p>Perto de \((1,1)\), \(f=2y/x\) e \(f_y=2/x\) são contínuas: há unicidade. \(y(1)=C=1\Rightarrow y=x^2\). <strong>Verdadeira.</strong></p>
+<h4>3. Afirmação II</h4>
+<p>Pondo \(x=0\) na equação: \(0\cdot y'(0)=2y(0)\Rightarrow y(0)=0\). Toda solução passa por \((0,0)\); a condição \(y(0)=1\) é impossível. <strong>Verdadeira.</strong></p>
+<h4>4. Afirmação III</h4>
+<p>\(y=Cx^2\) satisfaz \(y(0)=0\) para <em>todo</em> \(C\): infinitas soluções. <strong>Verdadeira.</strong></p>
+<p class="gab">Resposta: D — todas verdadeiras</p>
+</section>
+</article>
+
+<article data-id="p23q5" data-trilha="sep" data-tipo="p2023" data-origem="2023 (P3) – Q5" data-titulo="Linear de 1ª ordem: qual y(0) dá y′(ln 4) = −1?" data-tags="linear primeira ordem fator integrante e^x pvi integração por partes">
+<section data-part="enunciado">
+<p>Considere o problema de valor inicial para \(y=y(x)\)</p>
+$$y'+y=1-x,\quad y(0)=A.$$
+<p>Para que valor de \(A\) a solução \(y=y(x)\) do problema satisfaz \(y'(\ln 4)=-1\)?</p>
+<ol class="alts">
+<li data-l="A">Não existe valor de \(A\in\mathbb R\) para o qual \(y'(0)=-1\).</li>
+<li data-l="B">\(A=0\).</li>
+<li data-l="C">\(A=2\).</li>
+<li data-l="D">\(A=-1\).</li>
+<li data-l="E">\(A=-4\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação linear de primeira ordem</h4>
+<p>\(y'+p(x)\,y=q(x)\). Multiplicando por \(\mu=e^{\int p\,dx}\), o lado esquerdo vira \((\mu y)'\):</p>
+$$(\mu y)'=\mu q\quad\Longrightarrow\quad y=\frac{1}{\mu}\left(\int\mu q\,dx+C\right)$$
+</section>
+<section data-part="resolucao">
+<h4>1. Fator integrante</h4>
+<p>\(p=1\Rightarrow\mu=e^x\): \((e^xy)'=(1-x)e^x\).</p>
+<h4>2. Integrando (por partes)</h4>
+$$\int(1-x)e^x\,dx=(1-x)e^x+\int e^x\,dx=(2-x)e^x$$
+$$e^xy=(2-x)e^x+C\quad\Longrightarrow\quad y=2-x+Ce^{-x}$$
+<h4>3. Condição inicial</h4>
+<p>\(y(0)=2+C=A\Rightarrow C=A-2\).</p>
+<h4>4. Impondo \(y'(\ln4)=-1\)</h4>
+<p>\(y'=-1-Ce^{-x}\), e \(e^{-\ln4}=\tfrac14\):</p>
+$$-1-\frac C4=-1\quad\Longrightarrow\quad C=0\quad\Longrightarrow\quad A=2$$
+<p class="nota">A solução é a reta \(y=2-x\), cuja derivada é \(-1\) em todo ponto. A alternativa A fala em \(y'(0)\) — é um erro de digitação da prova, e de qualquer forma é falsa.</p>
+<p class="gab">Resposta: C — \(A=2\)</p>
+</section>
+</article>
+
+<article data-id="p23q6" data-trilha="const" data-tipo="p2023" data-origem="2023 (P3) – Q6" data-titulo="Raiz dupla −2/3: a base que satisfaz as condições na origem" data-tags="coeficientes constantes raiz dupla base de soluções condições iniciais produto soma">
+<section data-part="enunciado">
+<p>Considere a equação homogênea</p>
+$$9y''+12y'+4y=0.$$
+<p>Seja \(\{y_1,y_2\}\) uma base de soluções tal que \(y_1(0)=1\), \(y_1'(0)=-\tfrac23\), \(y_2(0)=0\), \(y_2'(0)=1\). Podemos afirmar que:</p>
+<ol class="alts">
+<li data-l="A">\(y_1y_2=xe^{-\frac43x}\), \(x\in\mathbb R\).</li>
+<li data-l="B">\(y_1+y_2=(x^2+1)e^{-\frac23x}\), \(x\in\mathbb R\).</li>
+<li data-l="C">Todas as afirmações são falsas.</li>
+<li data-l="D">\(y_1+y_2=(x+1)e^{-\frac43x}\), \(x\in\mathbb R\).</li>
+<li data-l="E">\(y_1y_2=e^{-\frac43x}\), \(x\in\mathbb R\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Coeficientes constantes, raiz dupla</h4>
+<p>Se \(r\) é raiz dupla de \(a\lambda^2+b\lambda+c\), a solução geral é \(y=(c_1+c_2x)\,e^{rx}\). O segundo membro \(xe^{rx}\) aparece porque \(e^{rx}\) sozinho dá só uma solução.</p>
+<h4>Condições iniciais fixam a solução</h4>
+<p>Cada par \((y(0),y'(0))\) determina uma única solução: basta resolver para \(c_1,c_2\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Raízes</h4>
+$$9\lambda^2+12\lambda+4=(3\lambda+2)^2=0\Longrightarrow\lambda=-\tfrac23\ \text{(dupla)}$$
+<p>\(y=(c_1+c_2x)e^{-2x/3}\), \(y'(0)=-\tfrac23c_1+c_2\).</p>
+<h4>2. \(y_1\)</h4>
+<p>\(c_1=1\) e \(-\tfrac23+c_2=-\tfrac23\Rightarrow c_2=0\): \(y_1=e^{-2x/3}\).</p>
+<h4>3. \(y_2\)</h4>
+<p>\(c_1=0\) e \(c_2=1\): \(y_2=xe^{-2x/3}\).</p>
+<h4>4. Testando as alternativas</h4>
+$$y_1y_2=xe^{-4x/3},\qquad y_1+y_2=(1+x)e^{-2x/3}$$
+<p>A bate. D tem o expoente errado (\(-\tfrac43\) em vez de \(-\tfrac23\)); B e E não batem.</p>
+<p class="gab">Resposta: A — \(y_1y_2=xe^{-4x/3}\)</p>
+</section>
+</article>
+
+<article data-id="p23q7" data-trilha="subst" data-tipo="p2023" data-origem="2023 (P3) – Q7" data-titulo="Bernoulli logística: quando y → 1?" data-tags="bernoulli v=1/y logística limite infinito equilíbrio r k">
+<section data-part="enunciado">
+<p>Considere a seguinte equação de Bernoulli para \(y=y(x)\), \(x&gt;0\),</p>
+$$y'=ry-ky^2$$
+<p>com \(r&gt;0\) e \(k&gt;0\) fixados (mas arbitrários). <em>Sugestão:</em> considere a mudança \(v(x)=\dfrac{1}{y(x)}\). Para que relação entre \(r\) e \(k\) temos \(\lim_{x\to+\infty}y(x)=1\)?</p>
+<ol class="alts">
+<li data-l="A">\(r=2k\).</li>
+<li data-l="B">\(r=1\) e \(k=3\).</li>
+<li data-l="C">\(r=3\) e \(k=\tfrac13\).</li>
+<li data-l="D">\(r=k\).</li>
+<li data-l="E">\(r=2\) e \(k=5\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação de Bernoulli</h4>
+<p>\(y'+p(x)y=q(x)y^n\). A troca \(v=y^{1-n}\) a torna <strong>linear</strong> em \(v\):</p>
+$$v'+(1-n)\,p(x)\,v=(1-n)\,q(x)$$
+<p>Com \(n=2\), \(v=1/y\) e \(v'=-y'/y^2\).</p>
+<h4>Leitura qualitativa</h4>
+<p>\(y'=y(r-ky)\) é logística: equilíbrios \(y=0\) (instável) e \(y=r/k\) (estável). Soluções positivas tendem a \(r/k\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Troca \(v=1/y\)</h4>
+<p>Dividindo a equação por \(-y^2\): \(-\dfrac{y'}{y^2}=-\dfrac ry+k\), ou seja</p>
+$$v'=-rv+k\quad\Longleftrightarrow\quad v'+rv=k$$
+<h4>2. Resolvendo a linear</h4>
+<p>\(\mu=e^{rx}\): \((e^{rx}v)'=ke^{rx}\Rightarrow e^{rx}v=\tfrac kre^{rx}+C\):</p>
+$$v=\frac kr+Ce^{-rx},\qquad y=\frac{1}{\frac kr+Ce^{-rx}}$$
+<h4>3. Limite</h4>
+<p>Como \(r&gt;0\), \(e^{-rx}\to0\) e \(y\to\dfrac rk\). Para o limite valer 1: \(\dfrac rk=1\iff r=k\).</p>
+<p class="nota">Conferindo as numéricas: B dá \(1/3\), C dá \(9\), E dá \(2/5\), A dá \(2\). Só \(r=k\) leva a 1.</p>
+<p class="gab">Resposta: D — \(r=k\)</p>
+</section>
+</article>
+
+<article data-id="p23q8" data-trilha="subst" data-tipo="p2023" data-origem="2023 (P3) – Q8" data-titulo="Curva com inclinação −1 + y/x + (y/x)²" data-tags="equação homogênea y=xu frações parciais curva tangente ponto pertence">
+<section data-part="enunciado">
+<p>Seja \(C\) a curva plana \(y=y(x)\) que passa por \((1,2)\) e tal que, para todo \((x,y)\in C\), a reta tangente em \((x,y)\) tem inclinação \(y'=-1+\dfrac yx+\left(\dfrac yx\right)^2\). Assinale o ponto que pertence a \(C\):</p>
+<ol class="alts">
+<li data-l="A">\((3,-\tfrac13)\).</li>
+<li data-l="B">\((3,-6)\).</li>
+<li data-l="C">\((3,-3)\).</li>
+<li data-l="D">\((3,\tfrac32)\).</li>
+<li data-l="E">\((3,-\tfrac23)\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação homogênea</h4>
+<p>Se \(y'=F(y/x)\), troque \(y=xu\). Então \(y'=u+xu'\) e a equação vira separável:</p>
+$$u+xu'=F(u)\quad\Longrightarrow\quad\frac{du}{F(u)-u}=\frac{dx}{x}$$
+<h4>Frações parciais</h4>
+$$\frac{1}{u^2-1}=\frac12\left(\frac{1}{u-1}-\frac{1}{u+1}\right)$$
+</section>
+<section data-part="resolucao">
+<h4>1. Substituição</h4>
+<p>\(y=xu\): \(u+xu'=-1+u+u^2\Rightarrow xu'=u^2-1\).</p>
+<h4>2. Separando e integrando</h4>
+$$\int\frac{du}{u^2-1}=\int\frac{dx}{x}\Longrightarrow\frac12\ln\left|\frac{u-1}{u+1}\right|=\ln x+c\Longrightarrow\frac{u-1}{u+1}=Kx^2$$
+<h4>3. Ponto \((1,2)\)</h4>
+<p>\(u=2/1=2\): \(\dfrac13=K\). Logo \(\dfrac{u-1}{u+1}=\dfrac{x^2}{3}\).</p>
+<h4>4. Em \(x=3\)</h4>
+$$\frac{u-1}{u+1}=3\Longrightarrow u-1=3u+3\Longrightarrow u=-2\Longrightarrow y=xu=-6$$
+<p class="nota">Explicitando, \(y=\dfrac{x(3+x^2)}{3-x^2}\). Essa expressão tem assíntota vertical em \(x=\sqrt3\): a solução que sai de \((1,2)\) explode antes de chegar a \(x=3\), e \((3,-6)\) está no outro ramo da mesma curva. A questão trata \(C\) como a curva inteira dada pela relação implícita.</p>
+<p class="gab">Resposta: B — \((3,-6)\)</p>
+</section>
+</article>
+
+<article data-id="p23q9" data-trilha="sep" data-tipo="p2023" data-origem="2023 (P3) – Q9" data-titulo="Equação integral: derivar e achar f′ = f" data-tags="equação integral teorema fundamental do cálculo derivar quadrado perfeito f'=f exponencial">
+<section data-part="enunciado">
+<p>Considere a relação</p>
+$$[f(x)]^2=16+\int_0^x\big[(f(t))^2+(f'(t))^2\big]\,dt,\quad\text{para todo }x\in\mathbb R.$$
+<p>Sobre as funções \(f\) com \(f\) e \(f'\) contínuas que satisfazem a relação:</p>
+<ol class="afirm">
+<li data-l="I">\(f'=f\) para todo \(x\in\mathbb R\).</li>
+<li data-l="II">\(f(x)=1\pm4e^x\) são todas as funções \(f\) que satisfazem a relação.</li>
+<li data-l="III">\(f(x)=\pm4e^x\) são todas as funções \(f\) que satisfazem a relação.</li>
+</ol>
+<p><em>Sugestão:</em> derivar a relação dada.</p>
+<ol class="alts">
+<li data-l="A">Apenas I e II são verdadeiras.</li>
+<li data-l="B">Nenhuma das afirmações é verdadeira.</li>
+<li data-l="C">Apenas II é verdadeira.</li>
+<li data-l="D">Apenas I e III são verdadeiras.</li>
+<li data-l="E">Apenas I é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Da equação integral para a diferencial</h4>
+<p>Pelo Teorema Fundamental do Cálculo, \(\dfrac{d}{dx}\displaystyle\int_0^xg(t)\,dt=g(x)\) para \(g\) contínua. Derivar transforma a relação numa EDO.</p>
+<h4>Não esquecer a condição inicial</h4>
+<p>A derivada perde a constante. Ela volta avaliando a relação original em \(x=0\), onde a integral some.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Derivando</h4>
+$$2ff'=f^2+(f')^2\quad\Longrightarrow\quad f^2-2ff'+(f')^2=0\quad\Longrightarrow\quad(f-f')^2=0$$
+<p>Logo \(f'=f\) em todo \(\mathbb R\). <strong>I verdadeira.</strong></p>
+<h4>2. Resolvendo</h4>
+<p>\(f'=f\Rightarrow f=Ce^x\).</p>
+<h4>3. Condição em \(x=0\)</h4>
+<p>\([f(0)]^2=16\Rightarrow C^2=16\Rightarrow C=\pm4\). Então \(f=\pm4e^x\).</p>
+<p>Conferindo \(f=4e^x\): \(16+\int_0^x32e^{2t}dt=16+16(e^{2x}-1)=16e^{2x}=f^2\). ✓ <strong>III verdadeira.</strong></p>
+<h4>4. Afirmação II</h4>
+<p>\(1\pm4e^x\) não satisfaz \(f'=f\) (a derivada perde o 1); além disso \(f(0)^2=25\) ou \(9\), não 16. <strong>Falsa.</strong></p>
+<p class="gab">Resposta: D — apenas I e III</p>
+</section>
+</article>
+
+<article data-id="p23q10" data-trilha="euler" data-tipo="p2023" data-origem="2023 (P3) – Q10" data-titulo="xy″ = 3x² + y′: solução particular e homogênea" data-tags="redução de ordem z=y' linear não homogênea solução geral homogênea associada constante esquecida">
+<section data-part="enunciado">
+<p>Considere a equação diferencial para \(x&gt;0\):</p>
+$$xy''=3x^2+y'$$
+<ol class="afirm">
+<li data-l="I">É uma equação de segunda ordem linear homogênea com coeficientes variáveis.</li>
+<li data-l="II">A equação admite solução particular da forma \(y_p=C_1x^3\) para alguma constante \(C_1\in\mathbb R\).</li>
+<li data-l="III">A solução geral da equação homogênea associada é da forma \(y_h=C_2x^2\) com \(C_2\) constante.</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas I é verdadeira.</li>
+<li data-l="B">Apenas III é verdadeira.</li>
+<li data-l="C">Todas as afirmações são falsas.</li>
+<li data-l="D">Apenas II é verdadeira.</li>
+<li data-l="E">Apenas II e III são verdadeiras.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Solução geral de 2ª ordem tem duas constantes</h4>
+<p>O espaço de soluções de uma linear homogênea de ordem 2 tem dimensão 2. Uma família com uma só constante, como \(C_2x^2\), nunca é a solução geral.</p>
+<h4>Homogênea × não homogênea</h4>
+<p>“Homogênea” (no sentido linear) quer dizer termo independente zero. Aqui o \(3x^2\) não multiplica \(y\) nem derivadas: é forçamento.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>Reescrevendo, \(xy''-y'=3x^2\): é linear, de 2ª ordem, coeficientes variáveis — mas <strong>não homogênea</strong>. Falsa.</p>
+<h4>2. Afirmação II</h4>
+<p>\(y=C_1x^3\): \(y'=3C_1x^2\), \(y''=6C_1x\).</p>
+$$x\cdot6C_1x=3x^2+3C_1x^2\Longrightarrow 6C_1=3+3C_1\Longrightarrow C_1=1$$
+<p>\(y_p=x^3\) funciona. Verdadeira.</p>
+<h4>3. Homogênea associada</h4>
+<p>\(xy''=y'\). Com \(z=y'\): \(xz'=z\Rightarrow z=cx\Rightarrow y=\tfrac c2x^2+D\).</p>
+$$y_h=C_2x^2+C_3$$
+<p>A afirmação III esquece a constante \(C_3\) (a função constante é solução: \(y'=y''=0\)). Falsa.</p>
+<p class="gab">Resposta: D — apenas II</p>
+</section>
+</article>
+
+<article data-id="p23q11" data-trilha="exata" data-tipo="p2023" data-origem="2023 (P3) – Q11" data-titulo="Três testes de fator integrante" data-tags="fator integrante mu(x) mu(y) exata critério separável">
+<section data-part="enunciado">
+<ol class="afirm">
+<li data-l="I">\(\mu(x,y)=\dfrac{1}{xy^3}\) é um fator integrante para \(x^2y^3\,dx+x(1+y^2)\,dy=0\), quando \(x&gt;0\) e \(y&gt;0\).</li>
+<li data-l="II">A equação \(y\,dx+(2x-ye^y)\,dy=0\) tem um fator integrante \(\mu=\mu(y)\).</li>
+<li data-l="III">A equação \((x+2)\,\mathrm{sen}(y)\,dx+x\cos(y)\,dy=0\) tem um fator integrante \(\mu=\mu(x)\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas as afirmações II e III são verdadeiras.</li>
+<li data-l="B">Apenas a afirmação III é verdadeira.</li>
+<li data-l="C">Apenas a afirmação I é verdadeira.</li>
+<li data-l="D">Apenas a afirmação II é verdadeira.</li>
+<li data-l="E">Todas as afirmações são verdadeiras.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Exata</h4>
+<p>\(P\,dx+Q\,dy=0\) é exata se \(P_y=Q_x\); então existe \(F\) com \(F_x=P\), \(F_y=Q\), e as soluções são \(F=C\).</p>
+<h4>Critérios para fator integrante</h4>
+<ul class="lista">
+<li>\(\dfrac{P_y-Q_x}{Q}\) depende só de \(x\) \(\Rightarrow\) \(\mu(x)=e^{\int\frac{P_y-Q_x}{Q}dx}\).</li>
+<li>\(\dfrac{Q_x-P_y}{P}\) depende só de \(y\) \(\Rightarrow\) \(\mu(y)=e^{\int\frac{Q_x-P_y}{P}dy}\).</li>
+</ul>
+<p>Esses vêm de impor \((\mu P)_y=(\mu Q)_x\) com \(\mu\) de uma variável só.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>Multiplicando por \(\dfrac1{xy^3}\): \(x\,dx+\dfrac{1+y^2}{y^3}\,dy=0\). Agora \(P=x\) e \(Q=(1+y^2)/y^3\) são cada um de uma variável só: \(P_y=0=Q_x\). Exata. <strong>Verdadeira.</strong></p>
+<h4>2. Afirmação II</h4>
+<p>\(P=y\), \(Q=2x-ye^y\): \(P_y=1\), \(Q_x=2\).</p>
+$$\frac{Q_x-P_y}{P}=\frac{2-1}{y}=\frac1y\quad\Longrightarrow\quad\mu(y)=e^{\int dy/y}=y$$
+<p>Conferindo: \(y^2dx+(2xy-y^2e^y)dy\): \(P_y=2y=Q_x\). <strong>Verdadeira.</strong></p>
+<h4>3. Afirmação III</h4>
+<p>\(P=(x+2)\,\mathrm{sen}\,y\), \(Q=x\cos y\): \(P_y=(x+2)\cos y\), \(Q_x=\cos y\).</p>
+$$\frac{P_y-Q_x}{Q}=\frac{(x+1)\cos y}{x\cos y}=1+\frac1x\quad\Longrightarrow\quad\mu(x)=e^{x+\ln x}=xe^x$$
+<p>Só depende de \(x\). <strong>Verdadeira.</strong></p>
+<p class="gab">Resposta: E — todas verdadeiras</p>
+</section>
+</article>
+
+<article data-id="p23q12" data-trilha="sep" data-tipo="p2023" data-origem="2023 (P3) – Q12" data-titulo="xf′ = 2f com f(1) = 1/16: quanto vale f(2)?" data-tags="separável potência pvi valor">
+<section data-part="enunciado">
+<p>Seja \(f:[0,+\infty)\to\mathbb R\) de classe \(C^1\), estritamente crescente, com \(f(1)=\tfrac1{16}\) e tal que, para cada \(x&gt;0\),</p>
+$$xf'(x)=2f(x).$$
+<p>O valor de \(f(2)\) é:</p>
+<ol class="alts">
+<li data-l="A">\(1\).</li>
+<li data-l="B">\(\tfrac12\).</li>
+<li data-l="C">\(\tfrac14\).</li>
+<li data-l="D">\(2\).</li>
+<li data-l="E">\(\tfrac15\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Separável</h4>
+<p>\(y'=g(x)h(y)\Rightarrow\displaystyle\int\frac{dy}{h(y)}=\int g(x)\,dx\). Aqui \(\dfrac{f'}{f}=\dfrac2x\): a derivada logarítmica de \(f\) é a de \(x^2\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Separando</h4>
+<p>Como \(f(1)&gt;0\) e \(f\) é crescente, \(f&gt;0\) para \(x\ge1\):</p>
+$$\int\frac{df}{f}=\int\frac{2\,dx}{x}\Longrightarrow\ln f=2\ln x+c\Longrightarrow f=Cx^2$$
+<h4>2. Condição</h4>
+<p>\(f(1)=C=\tfrac1{16}\), logo \(f(x)=\dfrac{x^2}{16}\) — que é de fato crescente em \([0,\infty)\).</p>
+<h4>3. Valor</h4>
+$$f(2)=\frac{4}{16}=\frac14$$
+<p class="gab">Resposta: C — \(f(2)=\tfrac14\)</p>
+</section>
+</article>
+
+<article data-id="p24q1" data-trilha="euler" data-tipo="p2024" data-origem="2024 – Q1" data-titulo="Euler–Cauchy: dada y₁ = 1/x, achar y₂(4)" data-tags="euler cauchy x=e^u equação equidimensional base de soluções raiz r=1/2 sqrt x">
+<section data-part="enunciado">
+<p>Sabe-se que \(y_1(x)=\dfrac1x\), \(x&gt;0\), é uma solução da equação homogênea</p>
+$$2x^2y''+3xy'-y=0.$$
+<p>Seja \(\{y_1,y_2\}\) uma base de soluções para \(x&gt;0\) e tal que \(y_2(1)=1\). Então o valor de \(y_2(4)\) é:</p>
+<ol class="alts">
+<li data-l="A">\(y_2(4)=2\).</li>
+<li data-l="B">\(y_2(4)=8\).</li>
+<li data-l="C">\(y_2(4)=1\).</li>
+<li data-l="D">\(y_2(4)=16\).</li>
+<li data-l="E">\(y_2(4)=4\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação de Euler–Cauchy</h4>
+<p>\(ax^2y''+bxy'+cy=0\), \(x&gt;0\). Testando \(y=x^r\): \(y'=rx^{r-1}\), \(y''=r(r-1)x^{r-2}\), e tudo vira múltiplo de \(x^r\):</p>
+$$a\,r(r-1)+b\,r+c=0\qquad\text{(equação indicial)}$$
+<p>Raízes reais distintas \(r_1,r_2\) dão a base \(\{x^{r_1},x^{r_2}\}\). É o mesmo que trocar \(x=e^u\), que leva a uma equação de coeficientes constantes em \(u\) com polinômio característico igual ao indicial.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Equação indicial</h4>
+$$2r(r-1)+3r-1=2r^2+r-1=(2r-1)(r+1)=0\Longrightarrow r=\tfrac12\ \text{ou}\ r=-1$$
+<p>\(r=-1\) é o \(y_1=1/x\) dado. A outra é \(x^{1/2}=\sqrt x\).</p>
+<h4>2. Escolhendo \(y_2\)</h4>
+<p>\(y_2=\sqrt x\) satisfaz \(y_2(1)=1\) e é independente de \(1/x\). Então</p>
+$$y_2(4)=\sqrt4=2$$
+<p class="nota">A rigor, \(y_2=a\sqrt x+\dfrac{1-a}{x}\) (\(a\neq0\)) também forma base com \(y_1\) e vale 1 em \(x=1\), e daria outro \(y_2(4)\). A intenção da questão é \(y_2=\sqrt x\), a solução “nova” da equação indicial. Em 2025 uma questão do mesmo tipo foi anulada.</p>
+<p class="gab">Resposta: A — \(y_2(4)=2\)</p>
+</section>
+</article>
+
+<article data-id="p24q2" data-trilha="exata" data-tipo="p2024" data-origem="2024 – Q2" data-titulo="Fator integrante 1/x e a função potencial" data-tags="fator integrante mu(x) exata função potencial solução implícita sen(2y)">
+<section data-part="enunciado">
+<p>Considere a equação \((xy-2x^2)\,dx+(x^2+2x\cos(2y))\,dy=0\). Suas soluções ficam implicitamente determinadas por:</p>
+<ol class="alts">
+<li data-l="A">\(y+\cos(2y)=-x^2+C\).</li>
+<li data-l="B">\(xy+\mathrm{sen}(2y)=x^2+C\).</li>
+<li data-l="C">\(xy-\mathrm{sen}(2y)=x+C\).</li>
+<li data-l="D">\(-xy+\mathrm{sen}(2y)=x+C\).</li>
+<li data-l="E">\(y-\cos(2y)=-x+C\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Teste de exatidão e fator integrante</h4>
+<p>Se \(P_y\neq Q_x\), procure \(\mu(x)\) com \(\dfrac{P_y-Q_x}{Q}\) só de \(x\), ou \(\mu(y)\) com \(\dfrac{Q_x-P_y}{P}\) só de \(y\).</p>
+<h4>Função potencial</h4>
+<p>Exata: integre \(F_x=P\) em \(x\) (a “constante” é \(g(y)\)), derive em \(y\) e iguale a \(Q\) para achar \(g'(y)\). Soluções: \(F(x,y)=C\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Não é exata</h4>
+<p>\(P=xy-2x^2\Rightarrow P_y=x\); \(Q=x^2+2x\cos2y\Rightarrow Q_x=2x+2\cos2y\).</p>
+<h4>2. Fator integrante</h4>
+$$\frac{P_y-Q_x}{Q}=\frac{-(x+2\cos2y)}{x\,(x+2\cos2y)}=-\frac1x\quad\Longrightarrow\quad\mu=e^{-\int dx/x}=\frac1x$$
+<h4>3. Equação exata</h4>
+<p>\((y-2x)\,dx+(x+2\cos2y)\,dy=0\): \(P_y=1=Q_x\). ✓</p>
+<h4>4. Potencial</h4>
+<p>\(F_x=y-2x\Rightarrow F=xy-x^2+g(y)\). Então \(F_y=x+g'(y)=x+2\cos2y\Rightarrow g=\mathrm{sen}\,2y\).</p>
+$$xy-x^2+\mathrm{sen}(2y)=C\quad\Longleftrightarrow\quad xy+\mathrm{sen}(2y)=x^2+C$$
+<p class="gab">Resposta: B</p>
+</section>
+</article>
+
+<article data-id="p24q3" data-trilha="naohom" data-tipo="p2024" data-origem="2024 – Q3" data-titulo="Quarta ordem com forçamento x³" data-tags="polinômio característico fatoração raiz dupla raízes complexas coeficientes a determinar polinômio x^3">
+<section data-part="enunciado">
+<p>Considere a equação \(y^{(iv)}+2y'''+2y''+2y'+y=x^3\) e as afirmações:</p>
+<ol class="afirm">
+<li data-l="I">\(-1\) é raiz do polinômio característico com multiplicidade 2.</li>
+<li data-l="II">O polinômio característico tem raízes complexas conjugadas.</li>
+<li data-l="III">Existe uma solução particular da forma \(y_p=a+bx+cx^2+dx^3\) com \(a,b,c,d\in\mathbb R\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Todas as afirmações são verdadeiras.</li>
+<li data-l="B">Apenas I e II são verdadeiras.</li>
+<li data-l="C">Nenhuma das afirmações são verdadeiras.</li>
+<li data-l="D">Apenas I e III são verdadeiras.</li>
+<li data-l="E">Apenas a afirmação II é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Fatorar agrupando</h4>
+<p>Procure reconhecer \((\lambda+1)^2=\lambda^2+2\lambda+1\) dentro do polinômio. Separar \(\lambda^4+2\lambda^3+\lambda^2\) de \(\lambda^2+2\lambda+1\) resolve.</p>
+<h4>Forçamento polinomial</h4>
+<p>\(x^3=x^3e^{0x}\): \(\alpha=0\). Se \(0\) não é raiz, o chute é um polinômio completo de grau 3 (sem fator \(x^s\)).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Fatoração</h4>
+$$\lambda^4+2\lambda^3+2\lambda^2+2\lambda+1=\lambda^2(\lambda+1)^2+(\lambda+1)^2=(\lambda+1)^2(\lambda^2+1)$$
+<p>Raízes: \(-1\) (dupla) e \(\pm i\). I e II verdadeiras.</p>
+<h4>2. Afirmação III</h4>
+<p>\(0\) não é raiz, então o chute polinomial de grau 3 serve. Com \(y=a+bx+cx^2+dx^3\): \(y'=b+2cx+3dx^2\), \(y''=2c+6dx\), \(y'''=6d\), \(y^{(iv)}=0\).</p>
+$$Ly=dx^3+(c+6d)x^2+(b+4c+12d)x+(a+2b+4c+12d)$$
+<p>Igualando a \(x^3\): \(d=1\), \(c=-6\), \(b=12\), \(a=-12\). Logo \(y_p=x^3-6x^2+12x-12\). Verdadeira.</p>
+<p class="gab">Resposta: A — todas verdadeiras</p>
+</section>
+</article>
+
+<article data-id="p24q4" data-trilha="exata" data-tipo="p2024" data-origem="2024 – Q4" data-titulo="Exata para quais A e B?" data-tags="exata parâmetros regra da cadeia e^{2xy}">
+<section data-part="enunciado">
+<p>Os valores de \(A\) e \(B\) para os quais a equação</p>
+$$(ye^{2xy}+Ax)\,dx+Bxe^{2xy}\,dy=0$$
+<p>é exata são:</p>
+<ol class="alts">
+<li data-l="A">\(A\in\mathbb R\) e \(B=2\).</li>
+<li data-l="B">\(A=0\) e \(B=-1\).</li>
+<li data-l="C">\(A=1\) e \(B=3\).</li>
+<li data-l="D">\(A\in\mathbb R\) e \(B=1\).</li>
+<li data-l="E">\(A=0\) e \(B=3\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Condição de exatidão</h4>
+<p>\(P\,dx+Q\,dy=0\) (num domínio simplesmente conexo) é exata \(\iff P_y=Q_x\). Um termo de \(P\) que só depende de \(x\) (como \(Ax\)) some em \(P_y\): ele nunca atrapalha.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Derivadas cruzadas</h4>
+$$P_y=e^{2xy}+2xy\,e^{2xy}=e^{2xy}(1+2xy)$$
+$$Q_x=Be^{2xy}+2Bxy\,e^{2xy}=Be^{2xy}(1+2xy)$$
+<h4>2. Igualando</h4>
+<p>\(P_y=Q_x\iff B=1\). O \(A\) não aparece: qualquer \(A\in\mathbb R\).</p>
+<p class="nota">Potencial: \(F=\tfrac12e^{2xy}+\tfrac A2x^2\).</p>
+<p class="gab">Resposta: D — \(A\in\mathbb R\), \(B=1\)</p>
+</section>
+</article>
+
+<article data-id="p24q5" data-trilha="subst" data-tipo="p2024" data-origem="2024 – Q5" data-titulo="Homogênea y′ = y/x + (y/x)²: intervalo máximo" data-tags="equação homogênea y=xu intervalo máximo de definição explosão blow up ln x = 1">
+<section data-part="enunciado">
+<p>Considere a única solução contínua \(y=y(x)\) do PVI</p>
+$$\begin{cases}y'=\dfrac yx+\left(\dfrac yx\right)^2,&amp;x&gt;0\\[4pt]y(1)=1.\end{cases}$$
+<p>Então o intervalo máximo de definição de \(y(x)\) é:</p>
+<ol class="alts">
+<li data-l="A">\(x\in\,]0,+\infty[\).</li>
+<li data-l="B">\(x\in\,]e,+\infty[\).</li>
+<li data-l="C">\(x\in\,]0,e[\).</li>
+<li data-l="D">\(x\in\,]0,e^2[\).</li>
+<li data-l="E">\(x\in\,]e^2,+\infty[\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Intervalo máximo</h4>
+<p>É o maior intervalo <strong>que contém o ponto inicial</strong> (\(x=1\)) onde a fórmula é solução. Ele acaba onde a solução explode, onde a equação deixa de estar definida, ou na fronteira do domínio dado (\(x&gt;0\)).</p>
+<h4>Homogênea</h4>
+<p>\(y=xu\Rightarrow y'=u+xu'\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Substituição</h4>
+<p>\(u+xu'=u+u^2\Rightarrow xu'=u^2\).</p>
+<h4>2. Separando</h4>
+$$\int\frac{du}{u^2}=\int\frac{dx}{x}\Longrightarrow-\frac1u=\ln x+C$$
+<p>\(u(1)=1\Rightarrow-1=C\). Logo \(u=\dfrac{1}{1-\ln x}\) e</p>
+$$y=\frac{x}{1-\ln x}$$
+<h4>3. Onde vale</h4>
+<p>O denominador zera em \(\ln x=1\), i.e. \(x=e\): ali \(y\to+\infty\). O intervalo que contém \(x=1\), dentro de \(x&gt;0\), é \(]0,e[\).</p>
+<p class="nota">Não serve \(]e,+\infty[\): a fórmula também é solução ali, mas esse pedaço não contém \(x=1\) — é outra solução.</p>
+<p class="gab">Resposta: C — \(]0,e[\)</p>
+</section>
+</article>
+
+<article data-id="p24q6" data-trilha="const" data-tipo="p2024" data-origem="2024 – Q6" data-titulo="Cúbica: achar a raiz real e o par complexo" data-tags="coeficientes constantes terceira ordem raiz real divisão raízes complexas -1±2i">
+<section data-part="enunciado">
+<p>Considere a equação \(y'''+6y''+13y'+20y=0\). Então a solução geral é:</p>
+<ol class="alts">
+<li data-l="A">\(y=C_1e^{-4x}+C_2e^{-x}\cos(4x)+C_3e^{-x}\mathrm{sen}(4x)\).</li>
+<li data-l="B">\(y=C_1e^{4x}+C_2e^{x}\cos(4x)+C_3e^{x}\mathrm{sen}(4x)\).</li>
+<li data-l="C">\(y=C_1e^{-4x}+C_2e^{x}\cos(2x)+C_3e^{-x}\mathrm{sen}(2x)\).</li>
+<li data-l="D">\(y=C_1e^{-4x}+C_2e^{-x}\cos(2x)+C_3e^{-x}\mathrm{sen}(2x)\).</li>
+<li data-l="E">\(y=C_1e^{4x}+C_2e^{x}\cos(2x)+C_3e^{x}\mathrm{sen}(2x)\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Raízes racionais</h4>
+<p>Num polinômio mônico de coeficientes inteiros, uma raiz inteira divide o termo constante (aqui, 20). Com coeficientes todos positivos, não há raiz real positiva: teste \(-1,-2,-4,-5,\dots\)</p>
+<h4>Raízes complexas</h4>
+<p>\(\alpha\pm\beta i\) geram \(e^{\alpha x}\cos\beta x\) e \(e^{\alpha x}\mathrm{sen}\,\beta x\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Raiz real</h4>
+<p>\(\lambda=-4\): \(-64+96-52+20=0\). ✓</p>
+<h4>2. Dividindo</h4>
+$$\lambda^3+6\lambda^2+13\lambda+20=(\lambda+4)(\lambda^2+2\lambda+5)$$
+<h4>3. Par complexo</h4>
+$$\lambda^2+2\lambda+5=(\lambda+1)^2+4=0\Longrightarrow\lambda=-1\pm2i$$
+<h4>4. Solução geral</h4>
+$$y=C_1e^{-4x}+C_2e^{-x}\cos2x+C_3e^{-x}\mathrm{sen}\,2x$$
+<p class="gab">Resposta: D</p>
+</section>
+</article>
+
+<article data-id="p24q7" data-trilha="sep" data-tipo="p2024" data-origem="2024 – Q7" data-titulo="Logística y′ = 3y(1 − y/2) com y(0) = 1" data-tags="logística separável frações parciais limite equilíbrio não linear">
+<section data-part="enunciado">
+<p>Considere o PVI \(\dfrac{dy}{dx}=3y\left(1-\dfrac y2\right)\) com \(y(0)=1\), e as afirmações:</p>
+<ol class="afirm">
+<li data-l="I">A equação diferencial é de primeira ordem e linear.</li>
+<li data-l="II">A solução do PVI satisfaz \(y\!\left(\tfrac13\right)=\dfrac{2e}{1+e}\).</li>
+<li data-l="III">A solução do PVI satisfaz \(\lim_{x\to\infty}y(x)=2\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas III é verdadeira.</li>
+<li data-l="B">Todas são falsas.</li>
+<li data-l="C">Apenas I e III são verdadeiras.</li>
+<li data-l="D">Apenas II é verdadeira.</li>
+<li data-l="E">Apenas II e III são verdadeiras.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Equação logística</h4>
+<p>\(y'=ry\,(1-y/K)\): separável, <em>não</em> linear (tem \(y^2\)). Equilíbrios \(y=0\) e \(y=K\); toda solução com \(y(0)\in(0,K)\) cresce e tende a \(K\).</p>
+<h4>Frações parciais</h4>
+$$\frac{1}{y(1-y/2)}=\frac{2}{y(2-y)}=\frac1y+\frac1{2-y}$$
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>\(3y(1-y/2)=3y-\tfrac32y^2\): termo quadrático. Não é linear. Falsa.</p>
+<h4>2. Separando</h4>
+$$\int\left(\frac1y+\frac1{2-y}\right)dy=\int3\,dx\Longrightarrow\ln\left|\frac{y}{2-y}\right|=3x+c\Longrightarrow\frac{y}{2-y}=Ke^{3x}$$
+<p>\(y(0)=1\Rightarrow K=1\). Isolando:</p>
+$$y=\frac{2e^{3x}}{1+e^{3x}}=\frac{2}{1+e^{-3x}}$$
+<h4>3. Afirmação II</h4>
+<p>\(y(1/3)=\dfrac{2e}{1+e}\). Verdadeira.</p>
+<h4>4. Afirmação III</h4>
+<p>\(e^{-3x}\to0\Rightarrow y\to2\). Verdadeira.</p>
+<p class="gab">Resposta: E — apenas II e III</p>
+</section>
+</article>
+
+<article data-id="p24q8" data-trilha="subst" data-tipo="p2024" data-origem="2024 – Q8" data-titulo="Bernoulli 4xy′ + y = −xy² com v = 1/y" data-tags="bernoulli v=1/y linear primeira ordem fator integrante mu(x)">
+<section data-part="enunciado">
+<p>Considere a equação \(4xy'+y=-xy^2\) com \(x&gt;0\), e a mudança \(v=\dfrac1{y(x)}\). Feita a mudança:</p>
+<ol class="afirm">
+<li data-l="I">a equação se transforma numa equação de primeira ordem linear com coeficientes variáveis.</li>
+<li data-l="II">a equação se transforma na equação \(-4xv'-v=1\).</li>
+<li data-l="III">a equação se transforma na equação \(-4xv'+v=-x\), a qual admite fator integrante dependendo unicamente de \(x\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas I e II são verdadeiras.</li>
+<li data-l="B">Apenas II é verdadeira.</li>
+<li data-l="C">Apenas I e III são verdadeiras.</li>
+<li data-l="D">Nenhuma das afirmações é verdadeira.</li>
+<li data-l="E">Apenas I é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Bernoulli com \(n=2\)</h4>
+<p>\(v=1/y\Rightarrow y=1/v\), \(y'=-v'/v^2\). Multiplicando a equação por \(v^2\), o \(y^2\) some e sobra uma linear em \(v\).</p>
+<h4>Toda linear de 1ª ordem tem \(\mu(x)\)</h4>
+<p>\(a(x)v'+b(x)v=c(x)\) sempre admite \(\mu(x)=e^{\int b/a\,dx}\) (dividindo antes por \(a\)).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Substituindo</h4>
+$$4x\left(-\frac{v'}{v^2}\right)+\frac1v=-x\cdot\frac1{v^2}$$
+<p>Multiplicando por \(v^2\):</p>
+$$-4xv'+v=-x$$
+<h4>2. Afirmações</h4>
+<ul class="lista">
+<li>I: linear de 1ª ordem com coeficiente variável (\(-4x\)). Verdadeira.</li>
+<li>II: dá \(-4xv'+v=-x\), não \(-4xv'-v=1\). Falsa.</li>
+<li>III: é exatamente a equação obtida. Na forma \(-4x\,dv+(v+x)\,dx=0\): \(\dfrac{P_v-Q_x}{Q}=\dfrac{1-(-4)}{-4x}=-\dfrac{5}{4x}\), só de \(x\) \(\Rightarrow\mu=x^{-5/4}\). Verdadeira.</li>
+</ul>
+<p class="gab">Resposta: C — apenas I e III</p>
+</section>
+</article>
+
+<article data-id="p24q9" data-trilha="const" data-tipo="p2024" data-origem="2024 – Q9" data-titulo="Dada a base {eˣ, xeˣ, e⁻ˣ}, achar a e b" data-tags="coeficientes constantes base raízes multiplicidade polinômio característico identificar coeficientes">
+<section data-part="enunciado">
+<p>Considere a equação \(ay'''-y''-by'+y=0\) \((*)\), com \(a,b\in\mathbb R\setminus\{0\}\), e o conjunto \(S=\{e^x,\,xe^x,\,e^{-x}\}\). Os valores de \(a\) e \(b\) tais que \(S\) forma uma base para o espaço de soluções de \((*)\) são:</p>
+<ol class="alts">
+<li data-l="A">\(a=-1\) e \(b=-1\).</li>
+<li data-l="B">\(a=\tfrac12\) e \(b=\tfrac12\).</li>
+<li data-l="C">\(a=2\) e \(b=2\).</li>
+<li data-l="D">\(a=1\) e \(b=1\).</li>
+<li data-l="E">\(a=-1\) e \(b=1\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Da base para o polinômio</h4>
+<p>\(e^{x}\) e \(xe^x\) dizem que \(1\) é raiz dupla; \(e^{-x}\) diz que \(-1\) é raiz. O polinômio característico (grau 3) é, então, \(a(\lambda-1)^2(\lambda+1)\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Expandindo</h4>
+$$a(\lambda-1)^2(\lambda+1)=a(\lambda^2-2\lambda+1)(\lambda+1)=a\lambda^3-a\lambda^2-a\lambda+a$$
+<h4>2. Identificando com \(a\lambda^3-\lambda^2-b\lambda+1\)</h4>
+<p>\(\lambda^2\): \(-a=-1\Rightarrow a=1\). \(\lambda^0\): \(a=1\) ✓. \(\lambda^1\): \(-a=-b\Rightarrow b=1\).</p>
+<p class="gab">Resposta: D — \(a=1\), \(b=1\)</p>
+</section>
+</article>
+
+<article data-id="p24q10" data-trilha="const" data-tipo="p2024" data-origem="2024 – Q10" data-titulo="4y″ − y = 0: qual β mata o termo que cresce?" data-tags="coeficientes constantes pvi limite infinito exponencial crescente condição inicial beta">
+<section data-part="enunciado">
+<p>Considere o PVI</p>
+$$\begin{cases}4y''-y=0\\y(0)=2\\y'(0)=\beta\end{cases}$$
+<p>e denote por \(y=\phi(x)\) sua única solução. O valor de \(\beta\) tal que \(\lim_{x\to+\infty}\phi(x)=0\) é:</p>
+<ol class="alts">
+<li data-l="A">\(\beta=1\).</li>
+<li data-l="B">\(\beta=-2\).</li>
+<li data-l="C">\(\beta=\tfrac12\).</li>
+<li data-l="D">\(\beta=-\tfrac12\).</li>
+<li data-l="E">\(\beta=-1\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Comportamento no infinito</h4>
+<p>Com raízes reais \(r_1&gt;0&gt;r_2\), \(y=Ae^{r_1x}+Be^{r_2x}\to0\) só se \(A=0\): o coeficiente da exponencial crescente tem que se anular.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Raízes</h4>
+<p>\(4\lambda^2-1=0\Rightarrow\lambda=\pm\tfrac12\): \(\phi=Ae^{x/2}+Be^{-x/2}\).</p>
+<h4>2. Condições</h4>
+$$A+B=2,\qquad \tfrac A2-\tfrac B2=\beta\Longrightarrow A=1+\beta,\ B=1-\beta$$
+<h4>3. Limite</h4>
+<p>\(\phi\to0\iff A=0\iff\beta=-1\). Então \(\phi=2e^{-x/2}\).</p>
+<p class="gab">Resposta: E — \(\beta=-1\)</p>
+</section>
+</article>
+
+<article data-id="p24q11" data-trilha="naohom" data-tipo="p2024" data-origem="2024 – Q11" data-titulo="y″ − 3y′ − 4y = 2e⁻ˣ: ressonância simples" data-tags="coeficientes a determinar ressonância raiz simples variação de parâmetros wronskiano solução geral">
+<section data-part="enunciado">
+<p>A solução geral da equação \(y''-3y'-4y=2e^{-x}\) tem a forma:</p>
+<ol class="alts">
+<li data-l="A">\(y=Ae^{-x}+Be^{-4x}-\tfrac25xe^{-x}\).</li>
+<li data-l="B">\(y=Ae^{-x}+Be^{4x}-\tfrac25xe^{-x}\).</li>
+<li data-l="C">\(y=Ae^{-x}+Be^{4x}+\tfrac25xe^{-x}\).</li>
+<li data-l="D">\(y=Ae^{x}+Be^{-4x}-\tfrac25xe^{-x}\).</li>
+<li data-l="E">\(y=Ae^{-x}+Be^{4x}-\tfrac25xe^{4x}\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Ressonância com raiz simples</h4>
+<p>Se \(\alpha\) é raiz simples de \(p\), \(y_P=Axe^{\alpha x}\), e vale o atalho</p>
+$$p(D)\big[xe^{\alpha x}\big]=p'(\alpha)\,e^{\alpha x}.$$
+<h4>Alternativa: variação de parâmetros</h4>
+<p>\(y_P=u_1y_1+u_2y_2\), com \(u_1'=-\dfrac{y_2g}{W}\), \(u_2'=\dfrac{y_1g}{W}\), \(W=y_1y_2'-y_1'y_2\) (equação na forma \(y''+\dots=g\)).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Homogênea</h4>
+<p>\(\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)\): base \(\{e^{-x},e^{4x}\}\).</p>
+<h4>2. Particular</h4>
+<p>\(\alpha=-1\) é raiz simples: \(y_P=Cxe^{-x}\), com \(p'(\lambda)=2\lambda-3\Rightarrow p'(-1)=-5\):</p>
+$$-5C=2\Longrightarrow C=-\tfrac25$$
+<h4>3. Conferindo por variação de parâmetros</h4>
+<p>\(W=e^{-x}\cdot4e^{4x}-(-e^{-x})e^{4x}=5e^{3x}\).</p>
+$$u_1'=-\frac{e^{4x}\cdot2e^{-x}}{5e^{3x}}=-\frac25\Rightarrow u_1=-\frac25x,\qquad u_2'=\frac{e^{-x}\cdot2e^{-x}}{5e^{3x}}=\frac25e^{-5x}\Rightarrow u_2=-\frac2{25}e^{-5x}$$
+<p>\(y_P=-\tfrac25xe^{-x}-\tfrac2{25}e^{-x}\); o segundo termo é absorvido em \(Ae^{-x}\).</p>
+$$y=Ae^{-x}+Be^{4x}-\tfrac25xe^{-x}$$
+<p class="gab">Resposta: B</p>
+</section>
+</article>
+
+<article data-id="p24q12" data-trilha="naohom" data-tipo="p2024" data-origem="2024 – Q12" data-titulo="Variação de parâmetros em Euler: base {x, x²}" data-tags="variação de parâmetros wronskiano forma normal dividir por x^2 euler cauchy e^{2x}">
+<section data-part="enunciado">
+<p>Considere \(x^2y''-2xy'+2y=e^{2x}\), \(x&gt;0\). Sabendo que \(\{x,x^2\}\) é base da homogênea associada e usando variação dos parâmetros, uma solução particular é:</p>
+<ol class="alts">
+<li data-l="A">\(y_p=-x\displaystyle\int x^{-2}e^{2x}dx+x^2\int x^{-3}e^{2x}dx\).</li>
+<li data-l="B">\(y_p=x^2\displaystyle\int x^{-2}e^{2x}dx+x\int x^{-3}e^{2x}dx\).</li>
+<li data-l="C">\(y_p=-x^2\displaystyle\int x^{-1}e^{2x}dx+x\int x^{-2}e^{2x}dx\).</li>
+<li data-l="D">\(y_p=x\displaystyle\int x^{-3}e^{2x}dx+x^2\int x^{-1}e^{2x}dx\).</li>
+<li data-l="E">\(y_p=-x\displaystyle\int x^{-3}e^{2x}dx+x^2\int x^{-1}e^{2x}dx\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Variação de parâmetros</h4>
+<p>Para \(y''+p(x)y'+q(x)y=g(x)\) com base \(\{y_1,y_2\}\):</p>
+$$\begin{pmatrix}y_1&amp;y_2\\y_1'&amp;y_2'\end{pmatrix}\begin{pmatrix}u_1'\\u_2'\end{pmatrix}=\begin{pmatrix}0\\g\end{pmatrix},\qquad u_1'=-\frac{y_2\,g}{W},\quad u_2'=\frac{y_1\,g}{W}$$
+<h4>Armadilha clássica</h4>
+<p>O \(g\) é o lado direito <strong>depois de dividir pelo coeficiente de \(y''\)</strong>. Aqui \(g=e^{2x}/x^2\), não \(e^{2x}\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Forma normal</h4>
+<p>Dividindo por \(x^2\): \(y''-\tfrac2xy'+\tfrac2{x^2}y=\dfrac{e^{2x}}{x^2}\).</p>
+<h4>2. Wronskiano</h4>
+$$W=x\cdot2x-1\cdot x^2=x^2$$
+<h4>3. \(u_1'\) e \(u_2'\)</h4>
+$$u_1'=-\frac{x^2\cdot e^{2x}/x^2}{x^2}=-x^{-2}e^{2x},\qquad u_2'=\frac{x\cdot e^{2x}/x^2}{x^2}=x^{-3}e^{2x}$$
+<h4>4. Montando</h4>
+$$y_p=u_1x+u_2x^2=-x\int x^{-2}e^{2x}dx+x^2\int x^{-3}e^{2x}dx$$
+<p class="gab">Resposta: A</p>
+</section>
+</article>
+
+<article data-id="p25q1" data-trilha="const" data-tipo="p2025" data-origem="2025 – Q1" data-titulo="y‴ − 3y″ + 3y′ − y = 0: raiz tripla" data-tags="coeficientes constantes raiz tripla binômio (λ-1)^3 terceira ordem">
+<section data-part="enunciado">
+<p>Considere a equação \(y'''-3y''+3y'-y=0\). Então a solução geral pode ser dada como:</p>
+<ol class="alts">
+<li data-l="A">\(y=C_1e^{2x}+C_2xe^{2x}+C_3x^2e^{2x}\).</li>
+<li data-l="B">\(y=C_1e^{x}+C_2e^{-x}+C_3xe^{-x}\).</li>
+<li data-l="C">\(y=C_1e^{x}+C_2e^{2x}+C_3xe^{2x}\).</li>
+<li data-l="D">\(y=C_1e^{x}+C_2xe^{x}+C_3x^2e^{x}\).</li>
+<li data-l="E">\(y=C_1e^{2x}+C_2e^{x}+C_3xe^{x}\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Raiz de multiplicidade \(m\)</h4>
+<p>Uma raiz \(r\) de multiplicidade \(m\) contribui com \(e^{rx},\,xe^{rx},\dots,x^{m-1}e^{rx}\).</p>
+<h4>Reconhecer o binômio</h4>
+<p>Coeficientes \(1,-3,3,-1\) são os do triângulo de Pascal com sinais alternados: \((\lambda-1)^3\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Polinômio característico</h4>
+$$\lambda^3-3\lambda^2+3\lambda-1=(\lambda-1)^3$$
+<p>\(\lambda=1\) com multiplicidade 3.</p>
+<h4>2. Solução geral</h4>
+$$y=C_1e^x+C_2xe^x+C_3x^2e^x$$
+<p class="gab">Resposta: D</p>
+</section>
+</article>
+
+<article data-id="p25q2" data-trilha="euler" data-tipo="p2025" data-anulada="1" data-origem="2025 – Q2" data-titulo="Euler–Cauchy com y₁ = 1/x²: por que foi anulada" data-tags="euler cauchy anulada equação indicial base y2 erro de enunciado">
+<section data-part="enunciado">
+<p>Sabe-se que \(y_1(x)=\dfrac1{x^2}\), para \(x&gt;0\), é uma solução da equação homogênea</p>
+$$x^2y''-xy'-6y=0.$$
+<p>Seja \(\{y_1,y_2\}\) uma base de soluções para \(x&gt;0\) e tal que \(y_2(1)=1\). Então o valor de \(y_2(2)\) é:</p>
+<ol class="alts">
+<li data-l="A">\(3\).</li>
+<li data-l="B">\(8\).</li>
+<li data-l="C">\(16\).</li>
+<li data-l="D">\(4\).</li>
+<li data-l="E">\(2\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Euler–Cauchy</h4>
+<p>\(x^2y''+bxy'+cy=0\) com \(y=x^r\) dá \(r(r-1)+br+c=0\). Uma potência \(x^{r}\) é solução \(\iff\) \(r\) é raiz da equação indicial.</p>
+<h4>Antes de usar um dado, confira</h4>
+<p>Substituir a solução dada na equação é rápido e evita trabalhar sobre um enunciado errado.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Equação indicial</h4>
+$$r(r-1)-r-6=r^2-2r-6=0\Longrightarrow r=1\pm\sqrt7$$
+<h4>2. O dado não confere</h4>
+<p>\(y_1=x^{-2}\) exigiria \(r=-2\) ser raiz, mas \(4+4-6=2\neq0\). Substituindo direto: \(x^2\cdot6x^{-4}-x\cdot(-2x^{-3})-6x^{-2}=2x^{-2}\neq0\). <strong>\(1/x^2\) não é solução.</strong></p>
+<h4>3. E mesmo corrigido, \(y_2\) não fica determinado</h4>
+<p>Uma única condição \(y_2(1)=1\) não fixa \(y_2\): qualquer \(a\,x^{r_2}+(1-a)\,x^{-2}\) com \(a\neq0\) serve.</p>
+<p class="nota">Leitura provável da intenção: com \(-8y\) no lugar de \(-6y\), a indicial seria \(r^2-2r-8=(r-4)(r+2)\), \(y_1=x^{-2}\) estaria certo e o \(y_2\) “natural” seria \(x^4\), com \(y_2(2)=16\). É uma hipótese, não o gabarito.</p>
+<p class="gab">Questão anulada — \(y_1=1/x^2\) não é solução da equação dada</p>
+</section>
+</article>
+
+<article data-id="p25q3" data-trilha="exata" data-tipo="p2025" data-origem="2025 – Q3" data-titulo="Exata se, e somente se, A = 1" data-tags="exata parâmetros regra da cadeia e^{x^2 y} se e somente se">
+<section data-part="enunciado">
+<p>Considere a equação</p>
+$$\big(2xye^{x^2y}+y\big)\,dx+\big(Ax^2e^{x^2y}+x+By\big)\,dy=0.$$
+<p>Esta equação é exata se, e somente se:</p>
+<ol class="alts">
+<li data-l="A">\(A\in\mathbb R\) e \(B=2\).</li>
+<li data-l="B">\(A=0\) e \(B=-1\).</li>
+<li data-l="C">\(A\in\mathbb R\) e \(B=1\).</li>
+<li data-l="D">\(A\in\mathbb R\) e \(B\in\mathbb R\).</li>
+<li data-l="E">\(A=1\) e \(B\in\mathbb R\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Condição de exatidão</h4>
+<p>\(P_y=Q_x\). Termos de \(Q\) que só dependem de \(y\) (como \(By\)) somem em \(Q_x\): \(B\) fica livre.</p>
+<h4>Derivada de \(e^{x^2y}\)</h4>
+<p>\(\partial_y e^{x^2y}=x^2e^{x^2y}\), \(\partial_x e^{x^2y}=2xy\,e^{x^2y}\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. \(P_y\)</h4>
+$$P_y=2xe^{x^2y}+2xy\cdot x^2e^{x^2y}+1=e^{x^2y}(2x+2x^3y)+1$$
+<h4>2. \(Q_x\)</h4>
+$$Q_x=A\big(2xe^{x^2y}+x^2\cdot2xy\,e^{x^2y}\big)+1=A\,e^{x^2y}(2x+2x^3y)+1$$
+<h4>3. Igualando</h4>
+<p>\(P_y=Q_x\iff A=1\). \(B\) não aparece: \(B\in\mathbb R\).</p>
+<p class="nota">Potencial com \(A=1\): \(F=e^{x^2y}+xy+\tfrac B2y^2\).</p>
+<p class="gab">Resposta: E — \(A=1\), \(B\in\mathbb R\)</p>
+</section>
+</article>
+
+<article data-id="p25q4" data-trilha="sep" data-tipo="p2025" data-origem="2025 – Q4" data-titulo="dy/dx = (y + 2)x²: linear e separável ao mesmo tempo" data-tags="separável linear pvi limite exponencial e^{x^3/3}">
+<section data-part="enunciado">
+<p>Considere o PVI \(\dfrac{dy}{dx}=(y+2)x^2\) com \(y(0)=1\), e as afirmações:</p>
+<ol class="afirm">
+<li data-l="I">A equação diferencial é de primeira ordem e não é linear.</li>
+<li data-l="II">A solução do PVI satisfaz \(y(1)=3e^{1/3}-2\).</li>
+<li data-l="III">A solução do PVI satisfaz \(\lim_{x\to\infty}y(x)=0\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas II é verdadeira.</li>
+<li data-l="B">Apenas I e III são verdadeiras.</li>
+<li data-l="C">Apenas I é verdadeira.</li>
+<li data-l="D">Apenas I e II são verdadeiras.</li>
+<li data-l="E">Apenas III é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Linear é sobre \(y\), não sobre \(x\)</h4>
+<p>Uma EDO de 1ª ordem é linear se pode ser escrita \(y'+p(x)y=q(x)\): \(y\) e \(y'\) aparecem só com expoente 1, sem produto entre si. Os coeficientes podem ser qualquer função de \(x\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>\(y'=x^2y+2x^2\Leftrightarrow y'-x^2y=2x^2\): linear. Falsa.</p>
+<h4>2. Resolvendo (separável)</h4>
+$$\int\frac{dy}{y+2}=\int x^2dx\Longrightarrow\ln|y+2|=\frac{x^3}3+c\Longrightarrow y=Ce^{x^3/3}-2$$
+<p>\(y(0)=C-2=1\Rightarrow C=3\): \(y=3e^{x^3/3}-2\).</p>
+<h4>3. Afirmação II</h4>
+<p>\(y(1)=3e^{1/3}-2\). Verdadeira.</p>
+<h4>4. Afirmação III</h4>
+<p>\(e^{x^3/3}\to\infty\), então \(y\to\infty\). Falsa.</p>
+<p class="gab">Resposta: A — apenas II</p>
+</section>
+</article>
+
+<article data-id="p25q5" data-trilha="naohom" data-tipo="p2025" data-origem="2025 – Q5" data-titulo="y″ + 9y = sen 3x: ressonância" data-tags="ressonância raízes complexas coeficientes a determinar sen cos x(Acos+Bsen) oscilador">
+<section data-part="enunciado">
+<p>Considere a equação \(y''+9y=\mathrm{sen}(3x)\). Essa equação possui uma solução particular \(y_P\) da forma:</p>
+<ol class="alts">
+<li data-l="A">\(y_P=Ax^3\cos(3x)\), com \(A\neq0\).</li>
+<li data-l="B">\(y_P=A\cos(3x)+B\,\mathrm{sen}(3x)\), com \(AB\neq0\).</li>
+<li data-l="C">\(y_P=x^2\big(A\cos(3x)+B\,\mathrm{sen}(3x)\big)\), com \(AB\neq0\).</li>
+<li data-l="D">\(y_P=x\big(A\cos(3x)+B\,\mathrm{sen}(3x)\big)\), com \(AB\neq0\).</li>
+<li data-l="E">\(y_P=Ax^3\,\mathrm{sen}(3x)\), com \(A\neq0\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Forçamento trigonométrico</h4>
+<p>\(\mathrm{sen}(\beta x)\) corresponde a \(\alpha=\beta i\). O chute é \(x^s(A\cos\beta x+B\,\mathrm{sen}\,\beta x)\), com \(s\) = multiplicidade de \(\beta i\) como raiz.</p>
+<h4>Ressonância</h4>
+<p>Se a frequência do forçamento coincide com a natural (\(\beta i\) raiz), a resposta cresce como \(x\): é o fator \(x^1\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Homogênea</h4>
+<p>\(\lambda^2+9=0\Rightarrow\lambda=\pm3i\): base \(\{\cos3x,\mathrm{sen}\,3x\}\).</p>
+<h4>2. Forma</h4>
+<p>\(3i\) é raiz simples \(\Rightarrow\) \(y_P=x(A\cos3x+B\,\mathrm{sen}\,3x)\). Isso elimina A, B, C e E.</p>
+<h4>3. Calculando \(A\) e \(B\)</h4>
+<p>Com \(y=x(A\cos3x+B\,\mathrm{sen}\,3x)\), os termos com \(x\) se cancelam (pois \(\cos3x\), \(\mathrm{sen}\,3x\) resolvem a homogênea) e sobra</p>
+$$y''+9y=2\big(-3A\,\mathrm{sen}\,3x+3B\cos3x\big)=\mathrm{sen}\,3x$$
+<p>Logo \(-6A=1\), \(6B=0\): \(A=-\tfrac16\), \(B=0\).</p>
+$$y_P=-\frac{x}{6}\cos3x$$
+<p>Conferindo: \(y''=\mathrm{sen}\,3x+\tfrac{3x}2\cos3x\) e \(9y=-\tfrac{3x}{2}\cos3x\); somando dá \(\mathrm{sen}\,3x\). ✓</p>
+<p class="nota">Detalhe: como \(B=0\), a exigência “\(AB\neq0\)” da alternativa D, lida ao pé da letra, não se cumpre. A alternativa D é a única com a forma certa e é a esperada pelo gabarito, mas vale saber que a solução particular dessa forma é \(-\tfrac x6\cos3x\).</p>
+<p class="gab">Resposta: D — \(y_P=x(A\cos3x+B\,\mathrm{sen}\,3x)\)</p>
+</section>
+</article>
+
+<article data-id="p25q6" data-trilha="qual" data-tipo="p2025" data-origem="2025 – Q6" data-titulo="y′ = x³(1 − y): constantes, monotonia e limitação" data-tags="qualitativo solução constante equilíbrio crescente decrescente limitada separável maximais">
+<section data-part="enunciado">
+<p>Considere \(y'=x^3(1-y)\) e as afirmações sobre suas soluções (maximais):</p>
+<ol class="afirm">
+<li data-l="I">Existem apenas duas soluções constantes.</li>
+<li data-l="II">Todas as soluções satisfazendo \(y(0)&gt;1\) são crescentes se \(x&gt;0\).</li>
+<li data-l="III">Existe uma solução satisfazendo \(y(0)&lt;1\) que é ilimitada para \(x&gt;0\).</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Apenas I é verdadeira.</li>
+<li data-l="B">Todas as afirmações são falsas.</li>
+<li data-l="C">Apenas II é verdadeira.</li>
+<li data-l="D">Apenas II e III são verdadeiras.</li>
+<li data-l="E">Apenas III é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Soluções constantes</h4>
+<p>\(y\equiv c\) é solução \(\iff\) o lado direito se anula para todo \(x\) com \(y=c\). Em \(y'=g(x)h(y)\), são as raízes de \(h\).</p>
+<h4>Sinal de \(y'\)</h4>
+<p>Muitas vezes basta o sinal do lado direito para decidir crescimento, sem resolver nada. E pela unicidade, soluções não cruzam o equilíbrio.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>\(x^3(1-c)=0\ \forall x\iff c=1\). Só <em>uma</em> constante. Falsa.</p>
+<h4>2. Afirmação II</h4>
+<p>Se \(y(0)&gt;1\), a solução fica acima de 1 (não cruza \(y\equiv1\)). Para \(x&gt;0\): \(x^3&gt;0\) e \(1-y&lt;0\Rightarrow y'&lt;0\). São <strong>decrescentes</strong>. Falsa.</p>
+<h4>3. Afirmação III — resolvendo</h4>
+$$\int\frac{dy}{1-y}=\int x^3dx\Longrightarrow-\ln|1-y|=\frac{x^4}4+c\Longrightarrow y=1-Ce^{-x^4/4}$$
+<p>Com \(y(0)=1-C&lt;1\), \(C&gt;0\) e \(1-C\le y&lt;1\) para todo \(x\): limitada. Falsa.</p>
+<p class="gab">Resposta: B — todas falsas</p>
+</section>
+</article>
+
+<article data-id="p25q7" data-trilha="sep" data-tipo="p2025" data-anulada="1" data-origem="2025 – Q7" data-titulo="y′ − ty = t, y(0) = 1: a conta não bate com as alternativas" data-tags="linear separável anulada pvi e^{t^2/2}">
+<section data-part="enunciado">
+<p>Seja \(y(t)\) a solução de \(y'-ty=t\) sujeita a \(y(0)=1\). Então \(y(1)\) é igual a:</p>
+<ol class="alts">
+<li data-l="A">\(1+\sqrt e\).</li>
+<li data-l="B">\(1+e^2\).</li>
+<li data-l="C">\(1+e^{3/2}\).</li>
+<li data-l="D">\(1+e^{5/2}\).</li>
+<li data-l="E">\(1+e^{-1/2}\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Linear que também é separável</h4>
+<p>\(y'=t(y+1)\): separe \(\dfrac{dy}{y+1}=t\,dt\). Ou use \(\mu=e^{-t^2/2}\) na forma linear.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Separando</h4>
+$$\ln|y+1|=\frac{t^2}{2}+c\Longrightarrow y=Ce^{t^2/2}-1$$
+<h4>2. Condição inicial</h4>
+<p>\(y(0)=C-1=1\Rightarrow C=2\): \(y=2e^{t^2/2}-1\).</p>
+<h4>3. Valor</h4>
+$$y(1)=2\sqrt e-1$$
+<p>Não está entre as alternativas (todas têm a forma \(1+\dots\)).</p>
+<p class="gab">Questão anulada — a resposta correta, \(2\sqrt e-1\), não aparece</p>
+</section>
+</article>
+
+<article data-id="p25q8" data-trilha="const" data-tipo="p2025" data-origem="2025 – Q8" data-titulo="Solução constante e outra limitada: o que se pode concluir das raízes?" data-tags="raízes polinômio característico solução constante limitada multiplicidade contraexemplo necessariamente">
+<section data-part="enunciado">
+<p>Sabe-se que, entre as soluções \(x=x(t)\) não identicamente nulas de uma EDO linear homogênea com coeficientes constantes (reais), existe uma solução constante para \(t&gt;0\) e outra solução limitada para \(t&gt;0\). Sobre as raízes (em \(\mathbb C\)) do polinômio característico:</p>
+<ol class="afirm">
+<li data-l="I">Todas as raízes têm parte imaginária nula.</li>
+<li data-l="II">\(0\) é raiz de multiplicidade 1.</li>
+<li data-l="III">Todas as raízes têm parte real estritamente positiva.</li>
+</ol>
+<p>São verdadeiras, apenas:</p>
+<ol class="alts">
+<li data-l="A">I e II.</li>
+<li data-l="B">II.</li>
+<li data-l="C">II e III.</li>
+<li data-l="D">III.</li>
+<li data-l="E">Nenhuma é verdadeira.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Dicionário solução ↔ raiz</h4>
+<ul class="lista">
+<li>Constante não nula \(\iff\) \(0\) é raiz.</li>
+<li>\(e^{rt}\) com \(\mathrm{Re}\,r&lt;0\): limitada (e \(\to0\)) para \(t&gt;0\).</li>
+<li>\(\cos\beta t,\ \mathrm{sen}\,\beta t\) (raízes \(\pm\beta i\) simples): limitadas.</li>
+<li>\(t^k e^{rt}\) com \(\mathrm{Re}\,r&gt;0\), ou \(t^k\) com \(k\ge1\): ilimitadas.</li>
+</ul>
+<h4>“São verdadeiras” = necessariamente</h4>
+<p>Para derrubar uma afirmação basta <em>um</em> exemplo compatível com as hipóteses em que ela falha.</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação III</h4>
+<p>Existe solução constante, então \(0\) é raiz — parte real \(0\), não positiva. <strong>Sempre falsa.</strong></p>
+<h4>2. Afirmação I — contraexemplo</h4>
+<p>\(x'''+x'=0\): \(\lambda(\lambda^2+1)\), raízes \(0,\pm i\). Soluções \(1\) (constante) e \(\cos t\) (limitada). Há raízes com parte imaginária não nula. Falsa (não é obrigatória).</p>
+<h4>3. Afirmação II — contraexemplo</h4>
+<p>\(x'''+x''=0\): \(\lambda^2(\lambda+1)\), raízes \(0\) (dupla) e \(-1\). Soluções \(1\) (constante) e \(e^{-t}\) (limitada). \(0\) tem multiplicidade 2. Falsa.</p>
+<p class="gab">Resposta: E — nenhuma</p>
+</section>
+</article>
+
+<article data-id="p25q9" data-trilha="const" data-tipo="p2025" data-origem="2025 – Q9" data-titulo="x⁴ e x² resolvem uma EDO de coeficientes constantes: ordem mínima" data-tags="coeficientes constantes ordem mínima raiz zero multiplicidade polinômio solução">
+<section data-part="enunciado">
+<p>Considere uma EDO linear homogênea com coeficientes constantes reais. Se \(y_1(x)=x^4\) e \(y_2(x)=x^2\) são duas soluções, a ordem mínima que esta equação pode ter é:</p>
+<ol class="alts">
+<li data-l="A">7.</li>
+<li data-l="B">5.</li>
+<li data-l="C">2.</li>
+<li data-l="D">6.</li>
+<li data-l="E">8.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Polinômios como soluções</h4>
+<p>\(x^k=x^ke^{0x}\) só aparece se \(0\) é raiz de multiplicidade pelo menos \(k+1\). E aí vêm junto \(1,x,\dots,x^k\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. O que \(x^4\) obriga</h4>
+<p>\(x^4\) solução \(\Rightarrow\) \(\lambda=0\) com multiplicidade \(\ge5\) \(\Rightarrow\) grau do polinômio característico \(\ge5\).</p>
+<h4>2. \(x^2\) vem de graça</h4>
+<p>Com \(0\) de multiplicidade 5, a base contém \(\{1,x,x^2,x^3,x^4\}\): \(x^2\) já está lá.</p>
+<h4>3. Ordem 5 basta</h4>
+<p>\(y^{(5)}=0\) tem exatamente essa base. Ordem mínima: 5.</p>
+<p class="gab">Resposta: B — 5</p>
+</section>
+</article>
+
+<article data-id="p25q10" data-trilha="exata" data-tipo="p2025" data-anulada="1" data-origem="2025 – Q10" data-titulo="Fator integrante e exatidão: a combinação certa não está nas alternativas" data-tags="fator integrante exata anulada mu(x) xy^2">
+<section data-part="enunciado">
+<ol class="afirm">
+<li data-l="I">A equação \((\mathrm{sen}(x)\,y-\cos(x))\,dx+dy=0\) tem um fator integrante \(\mu=\mu(x)\).</li>
+<li data-l="II">\(\mu(x,y)=xy^2\) é um fator integrante para \((2xy^3+x^4+1)\,dx+(y^4+2x^2y^2+3)\,dy=0\).</li>
+<li data-l="III">A equação \((y^2+3x^2y^4)\,dx+(2xy+4x^3y^2)\,dy=0\) é uma equação exata.</li>
+</ol>
+<ol class="alts">
+<li data-l="A">Todas as afirmações são verdadeiras.</li>
+<li data-l="B">Apenas a afirmação II é verdadeira.</li>
+<li data-l="C">Apenas as afirmações II e III são verdadeiras.</li>
+<li data-l="D">Apenas as afirmações I e II são verdadeiras.</li>
+<li data-l="E">Apenas as afirmações I e III são verdadeiras.</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Testes</h4>
+<ul class="lista">
+<li>Exata: \(P_y=Q_x\).</li>
+<li>\(\mu(x)\) existe se \(\dfrac{P_y-Q_x}{Q}\) só depende de \(x\).</li>
+<li>Para testar um \(\mu\) dado: multiplique e verifique \((\mu P)_y=(\mu Q)_x\).</li>
+</ul>
+</section>
+<section data-part="resolucao">
+<h4>1. Afirmação I</h4>
+<p>\(P=y\,\mathrm{sen}\,x-\cos x\), \(Q=1\): \(P_y=\mathrm{sen}\,x\), \(Q_x=0\). \(\dfrac{P_y-Q_x}{Q}=\mathrm{sen}\,x\), só de \(x\) \(\Rightarrow\mu=e^{-\cos x}\). <strong>Verdadeira.</strong></p>
+<h4>2. Afirmação II</h4>
+<p>\(\mu P=2x^2y^5+x^5y^2+xy^2\), \(\mu Q=xy^6+2x^3y^4+3xy^2\).</p>
+$$(\mu P)_y=10x^2y^4+2x^5y+2xy,\qquad(\mu Q)_x=y^6+6x^2y^4+3y^2$$
+<p>Diferentes. <strong>Falsa.</strong></p>
+<h4>3. Afirmação III</h4>
+<p>\(P_y=2y+12x^2y^3\), \(Q_x=2y+12x^2y^2\). Diferentes (\(y^3\) vs \(y^2\)). <strong>Falsa.</strong></p>
+<p>Só I é verdadeira, e nenhuma alternativa diz “apenas I”.</p>
+<p class="gab">Questão anulada — a combinação correta (só I) não é alternativa</p>
+</section>
+</article>
+
+<article data-id="p25q11" data-trilha="naohom" data-tipo="p2025" data-anulada="1" data-origem="2025 – Q11" data-titulo="Variação de parâmetros com base {x, x⁴}" data-tags="variação de parâmetros wronskiano euler cauchy forma normal anulada e^x">
+<section data-part="enunciado">
+<p>Considere \(x^2y''-5xy'+8y=x^2e^x\), \(x&gt;0\). Sabendo que \(\{x,x^4\}\) é base da homogênea associada e usando variação dos parâmetros, uma solução particular \(y_p\) é:</p>
+<ol class="alts">
+<li data-l="A">\(y_p=-\dfrac x3\displaystyle\int e^xdx+\frac{x^4}3\int x^{-3}e^xdx\).</li>
+<li data-l="B">\(y_p=-\dfrac{x^4}3\displaystyle\int xe^xdx+\frac x3\int x^{-2}e^xdx\).</li>
+<li data-l="C">\(y_p=\dfrac x3\displaystyle\int x^{-3}e^xdx+\frac{x^4}3\int xe^xdx\).</li>
+<li data-l="D">\(y_p=-\dfrac x3\displaystyle\int x^{-3}e^xdx+\frac{x^4}3\int xe^xdx\).</li>
+<li data-l="E">\(y_p=\dfrac{x^4}3\displaystyle\int e^xdx+\frac x3\int x^{-3}e^xdx\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Variação de parâmetros</h4>
+<p>Na forma normal \(y''+py'+qy=g\): \(u_1'=-\dfrac{y_2g}{W}\), \(u_2'=\dfrac{y_1g}{W}\), \(y_p=u_1y_1+u_2y_2\).</p>
+<p>Divida por \(x^2\) antes: \(g=\dfrac{x^2e^x}{x^2}=e^x\).</p>
+</section>
+<section data-part="resolucao">
+<h4>1. Wronskiano</h4>
+$$W=x\cdot4x^3-1\cdot x^4=3x^4$$
+<h4>2. \(u_1'\), \(u_2'\)</h4>
+$$u_1'=-\frac{x^4e^x}{3x^4}=-\frac{e^x}{3},\qquad u_2'=\frac{x\,e^x}{3x^4}=\frac{x^{-3}e^x}{3}$$
+<h4>3. Montando</h4>
+$$y_p=-\frac x3\int e^x\,dx+\frac{x^4}{3}\int x^{-3}e^x\,dx$$
+<p>(O primeiro termo é simplesmente \(-\tfrac x3e^x\).)</p>
+<p class="nota">A conta leva à expressão da alternativa A tal como está na cópia da prova. A prova não registra o motivo da anulação.</p>
+<p class="gab">Questão anulada — pela conta, a forma correta é a da alternativa A</p>
+</section>
+</article>
+
+<article data-id="p25q12" data-trilha="subst" data-tipo="p2025" data-origem="2025 – Q12" data-titulo="y′ = y/x + √(y/x), y(1) = 1: quanto vale y(e)?" data-tags="equação homogênea y=xu raiz quadrada separável pvi">
+<section data-part="enunciado">
+<p>Considere a única solução contínua \(y=y(x)\) do PVI</p>
+$$\begin{cases}y'=\dfrac yx+\sqrt{\dfrac yx},&amp;x&gt;0,\ y&gt;0\\[4pt]y(1)=1.\end{cases}$$
+<p>Então o valor de \(y(e)\) é:</p>
+<ol class="alts">
+<li data-l="A">\(e\).</li>
+<li data-l="B">\(\tfrac{9e}{4}\).</li>
+<li data-l="C">\(\tfrac e4\).</li>
+<li data-l="D">\(4e\).</li>
+<li data-l="E">\(\tfrac{25e}{4}\).</li>
+</ol>
+</section>
+<section data-part="conteudo">
+<h4>Homogênea</h4>
+<p>\(y'=F(y/x)\) com \(F(u)=u+\sqrt u\). Troca \(y=xu\): \(u+xu'=F(u)\).</p>
+<h4>Integral útil</h4>
+$$\int u^{-1/2}\,du=2\sqrt u$$
+</section>
+<section data-part="resolucao">
+<h4>1. Substituição</h4>
+<p>\(u+xu'=u+\sqrt u\Rightarrow xu'=\sqrt u\).</p>
+<h4>2. Separando</h4>
+$$\int\frac{du}{\sqrt u}=\int\frac{dx}{x}\Longrightarrow2\sqrt u=\ln x+C$$
+<p>\(u(1)=1\Rightarrow C=2\). Então \(\sqrt u=\dfrac{\ln x+2}{2}\) e</p>
+$$y=xu=\frac{x(\ln x+2)^2}{4}$$
+<h4>3. Em \(x=e\)</h4>
+$$y(e)=\frac{e\,(1+2)^2}{4}=\frac{9e}{4}$$
+<p class="gab">Resposta: B — \(\tfrac{9e}4\)</p>
+</section>
+</article>
+
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var NOMES = { sep: "1ª ordem", exata: "Exatas · fator integrante", subst: "Homogênea · Bernoulli", const: "Coef. constantes", naohom: "Não homogêneas", euler: "Euler · redução de ordem", qual: "Teoria · qualitativo" };
+  var CORES = { sep: "#1C6E63", exata: "#A9521A", subst: "#7A3A5E", const: "#3A4E86", naohom: "#8A6D12", euler: "#B03A48", qual: "#4F6B2E" };
+
+  var fonte = document.getElementById("dados");
+  var lista = document.getElementById("lista");
+  var itens = Array.prototype.map.call(fonte.content.querySelectorAll("article"), function (art, i) {
+    var parte = function (nome) {
+      var el = art.querySelector('[data-part="' + nome + '"]');
+      return el ? el.innerHTML : "";
+    };
+    return {
+      id: art.dataset.id || ("q" + (i + 1)),
+      ordem: i,
+      trilha: art.dataset.trilha,
+      tipo: art.dataset.tipo,
+      origem: art.dataset.origem,
+      titulo: art.dataset.titulo,
+      anulada: art.dataset.anulada === "1",
+      tags: (art.dataset.tags || "") + " " + art.dataset.titulo,
+      enunciado: parte("enunciado"),
+      conteudo: parte("conteudo"),
+      resolucao: parte("resolucao")
+    };
+  });
+
+  document.getElementById("n-total").textContent = itens.length;
+
+  /* ---------- memória de progresso (melhor esforço, só neste navegador) ---------- */
+  var CHAVE = "calc4:provas:resolvidos";
+  var feitos = {};
+  try { feitos = JSON.parse(window.localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { feitos = {}; }
+
+  function salvar() {
+    try { window.localStorage.setItem(CHAVE, JSON.stringify(feitos)); } catch (e) { /* segue sem persistir */ }
+  }
+
+  function contarFeitos() {
+    var n = 0;
+    itens.forEach(function (it) { if (feitos[it.id]) n++; });
+    document.getElementById("n-feitos").textContent = n;
+  }
+
+  /* ---------- estado dos filtros ---------- */
+  var filtro = { trilha: "todas", tipo: "todos", busca: "" };
+  var ordem = itens.map(function (it) { return it.ordem; });
+
+  function visiveis() {
+    return ordem.map(function (i) { return itens[i]; }).filter(function (it) {
+      if (filtro.trilha !== "todas" && it.trilha !== filtro.trilha) return false;
+      if (filtro.tipo !== "todos" && it.tipo !== filtro.tipo) return false;
+      if (filtro.busca) {
+        var alvo = (it.tags + " " + it.origem + " " + NOMES[it.trilha] + (it.anulada ? " anulada" : "")).toLowerCase();
+        if (alvo.indexOf(filtro.busca) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  /* ---------- render ---------- */
+  function cartao(it) {
+    var card = document.createElement("section");
+    card.className = "card" + (feitos[it.id] ? " feito" : "");
+    card.style.setProperty("--tag", CORES[it.trilha]);
+    card.id = it.id;
+
+    card.innerHTML =
+      '<div class="card-top">' +
+        '<span class="trilha">' + NOMES[it.trilha] + "</span>" +
+        '<span class="origem">' + it.origem + "</span>" +
+        (it.anulada ? '<span class="anul">anulada</span>' : "") +
+      "</div>" +
+      "<h2>" + it.titulo + "</h2>" +
+      '<div class="enun">' + it.enunciado + "</div>" +
+      '<div class="acoes">' +
+        '<button class="btn btn-conteudo" aria-expanded="false">Conteúdo</button>' +
+        '<button class="btn btn-resolucao" aria-expanded="false">Resolução</button>' +
+        '<label class="marca"><input type="checkbox"' + (feitos[it.id] ? " checked" : "") + "> resolvido</label>" +
+      "</div>" +
+      '<div class="painel conteudo"><h3>O que você precisa saber</h3>' + it.conteudo + "</div>" +
+      '<div class="painel resolucao"><h3>Resolução completa</h3>' + it.resolucao + "</div>";
+
+    var btnC = card.querySelector(".btn-conteudo");
+    var btnR = card.querySelector(".btn-resolucao");
+    var pC = card.querySelector(".painel.conteudo");
+    var pR = card.querySelector(".painel.resolucao");
+
+    function alterna(btn, painel) {
+      var abrir = !painel.classList.contains("aberto");
+      painel.classList.toggle("aberto", abrir);
+      btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+    }
+    btnC.addEventListener("click", function () { alterna(btnC, pC); });
+    btnR.addEventListener("click", function () { alterna(btnR, pR); });
+
+    card.querySelector(".marca input").addEventListener("change", function (e) {
+      if (e.target.checked) { feitos[it.id] = 1; } else { delete feitos[it.id]; }
+      card.classList.toggle("feito", !!feitos[it.id]);
+      contarFeitos();
+      salvar();
+    });
+
+    return card;
+  }
+
+  function matematica(raiz) {
+    if (!window.renderMathInElement) return;
+    try {
+      window.renderMathInElement(raiz, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\(", right: "\\)", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+        throwOnError: false
+      });
+    } catch (e) { /* segue com o texto cru */ }
+  }
+
+  function desenhar() {
+    var vis = visiveis();
+    lista.innerHTML = "";
+    if (!vis.length) {
+      var p = document.createElement("p");
+      p.className = "vazio";
+      p.textContent = "Nenhum item com esses filtros. Tente limpar a busca ou voltar para “Tudo”.";
+      lista.appendChild(p);
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    vis.forEach(function (it) { frag.appendChild(cartao(it)); });
+    lista.appendChild(frag);
+    matematica(lista);
+  }
+
+  /* ---------- controles ---------- */
+  function grupo(idGrupo, chave) {
+    var g = document.getElementById(idGrupo);
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      Array.prototype.forEach.call(g.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", c === b ? "true" : "false");
+      });
+      filtro[chave] = b.dataset.v;
+      desenhar();
+    });
+  }
+  grupo("f-trilha", "trilha");
+  grupo("f-tipo", "tipo");
+
+  var busca = document.getElementById("busca");
+  var timer;
+  busca.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      filtro.busca = busca.value.trim().toLowerCase();
+      desenhar();
+    }, 180);
+  });
+
+  document.getElementById("embaralhar").addEventListener("click", function () {
+    for (var i = ordem.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = ordem[i]; ordem[i] = ordem[j]; ordem[j] = t;
+    }
+    desenhar();
+    window.scrollTo({ top: document.querySelector(".controls").offsetTop, behavior: "smooth" });
+  });
+
+  /* ---------- início ---------- */
+  contarFeitos();
+  desenhar();
+})();
+</script>
+</body>
+</html>
