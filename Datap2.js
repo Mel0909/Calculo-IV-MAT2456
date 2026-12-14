@@ -1828,6 +1828,16 @@ window.DATA_P2 = {
       </table>
       </div>
       <p>As seis linhas destacadas são as que você <strong>precisa saber de cor</strong>; as outras saem delas em uma linha. Caíram: $\operatorname{sen}$ (<code>25·Q4</code>, <code>25·Q7</code>, <code>23·Q4</code>), $\ln$ (<code>24·Q2</code>, <code>24·Q8</code>, <code>23·Q12</code>), $e^t$ (<code>24·Q6</code>, <code>23·Q6</code>), $\operatorname{arctg}$ (<code>23·Q5</code>). Na prova: <strong>substitua</strong> $t$ ($x^2$, $-x$, $\tfrac x5$…), <strong>multiplique</strong> por $x^k$, <strong>derive ou integre</strong> termo a termo.</p>
+      <div class="destaque">
+        <p><strong>Derivada de ordem $n$ de $\ln(1+x)$.</strong> Para $f(x)=\ln(1+x)$, $x&gt;-1$:</p>
+        $$f^{(n+1)}(x)=\frac{(-1)^n\,n!}{(1+x)^{n+1}},\qquad n\ge0.$$
+        <p>Equivalentemente, $f^{(n)}(x)=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^{n}}$ para $n\ge1$.</p>
+        <p><em>Prova (indução).</em> Para $n=0$: $f'(x)=\dfrac{1}{1+x}=\dfrac{(-1)^0\,0!}{(1+x)^{1}}$. Se vale para $n$, derivando $(-1)^n\,n!\,(1+x)^{-(n+1)}$:</p>
+        $$f^{(n+2)}(x)=(-1)^n\,n!\cdot\big(-(n+1)\big)(1+x)^{-(n+2)}=\frac{(-1)^{n+1}(n+1)!}{(1+x)^{n+2}}.$$
+        <p><em>Uso.</em> Pela unicidade, o coeficiente de $(x-a)^{n+1}$ na série de Taylor em torno de $a$ é</p>
+        $$\frac{f^{(n+1)}(a)}{(n+1)!}=\frac{(-1)^n\,n!}{(n+1)!\,(1+a)^{n+1}}=\frac{(-1)^n}{(n+1)(1+a)^{n+1}}.$$
+        <p>Com $a=0$ sai $\ln(1+x)=\sum_{n\ge0}\frac{(-1)^nx^{n+1}}{n+1}$; com $a=2$ sai $\ln(1+x)=\ln3+\sum_{k\ge1}\frac{(-1)^{k-1}}{k\,3^k}(x-2)^k$, $|x-2|&lt;3$. Caiu: <code>24·Q8</code> ($a=2$) e <code>24·Q2</code> (com $\ln(1-x)$, onde $f^{(k)}(0)=-(k-1)!$).</p>
+      </div>
 
       <h3 class="form-h">2 · Séries de potências — fatos</h3>
       <div class="formulario-wrap">
@@ -2008,6 +2018,8 @@ window.DATA_P2 = {
           <span class="step-label">De onde vem — integrar a geométrica</span>
           <p>Trocando $t$ por $-s$ na geométrica: $\dfrac1{1+s}=\displaystyle\sum_{n=0}^{\infty}(-1)^ns^n$ para $|s|&lt;1$. Como $\ln(1+t)=\displaystyle\int_0^t\frac{ds}{1+s}$ e dentro do raio pode-se integrar termo a termo:</p>
           $$\ln(1+t)=\sum_{n=0}^{\infty}(-1)^n\int_0^ts^n\,ds=\sum_{n=0}^{\infty}\frac{(-1)^n\,t^{n+1}}{n+1}=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}\,t^n}{n},\qquad|t|&lt;1.$$
+          <span class="step-label">Outra dedução — derivadas de ordem $n$</span>
+          <p>Por indução, $f(t)=\ln(1+t)$ tem $f^{(n+1)}(t)=\dfrac{(-1)^n\,n!}{(1+t)^{n+1}}$ (para $n=0$ é $\frac1{1+t}$; derivar $(1+t)^{-(n+1)}$ multiplica por $-(n+1)$). Em $t=0$: $f^{(n+1)}(0)=(-1)^n\,n!$, então o coeficiente de $t^{n+1}$ é $\dfrac{(-1)^n\,n!}{(n+1)!}=\dfrac{(-1)^n}{n+1}$ — a mesma série. E $f(0)=\ln1=0$, por isso a série começa em $t^1$.</p>
           <span class="step-label">Extremos</span>
           <p>• $t=1$: $\sum\frac{(-1)^{n-1}}n$ converge por Leibniz; pelo teorema de Abel a soma é o limite da função, $\ln2$. Entra.<br>• $t=-1$: $\sum\frac{(-1)^{n-1}(-1)^n}{n}=-\sum\frac1n$, harmônica, diverge (e $\ln0$ nem existe). Não entra.</p>
           <div class="final">$\displaystyle\ln(1+t)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}t^n}{n}$ para $-1&lt;t\le1$.</div>
